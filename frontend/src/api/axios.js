@@ -2,7 +2,7 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 
 const api = axios.create({
-  baseURL: '/api/v1',
+  baseURL: import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL.replace(/\/$/, '')}/api/v1` : '/api/v1',
   withCredentials: true,
   headers: { 'Content-Type': 'application/json' },
 });
@@ -24,7 +24,7 @@ api.interceptors.response.use(
   (res) => res,
   (err) => {
     const message = err.response?.data?.message || 'Something went wrong';
-    if (err.response?.status === 401) {
+    if (err.response?.status === 401 && !/\/auth\/(login|register)$/.test(err.config?.url||'')) {
       localStorage.removeItem('lms-auth');
       window.location.href = '/login';
     } else if (err.response?.status !== 404) {

@@ -23,6 +23,7 @@ const courseSchema = new mongoose.Schema({
   approvedAt: { type: Date },
   approvedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   rejectionReason: { type: String, default: '' },
+  estimatedMinutes: { type: Number, default: 0, min: 0 },
   totalDuration: { type: Number, default: 0 },
   totalLessons: { type: Number, default: 0 },
   totalSections: { type: Number, default: 0 },

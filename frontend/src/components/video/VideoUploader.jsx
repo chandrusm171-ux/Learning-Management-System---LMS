@@ -16,8 +16,8 @@ export default function VideoUploader({ onUploadComplete, existingUrl = '' }) {
       toast.error('Please upload a video file');
       return;
     }
-    if (file.size > 500 * 1024 * 1024) {
-      toast.error('Video must be under 500MB');
+    if (file.size > 25 * 1024 * 1024) {
+      toast.error('Video must be under 25MB');
       return;
     }
 
@@ -119,7 +119,7 @@ export default function VideoUploader({ onUploadComplete, existingUrl = '' }) {
                 Drop your video here or click to browse
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                MP4, MOV, AVI — Max 500MB
+                MP4, WebM — Max 25MB
               </p>
             </div>
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-violet-600 text-white text-sm font-medium rounded-lg hover:bg-violet-700 transition-colors">

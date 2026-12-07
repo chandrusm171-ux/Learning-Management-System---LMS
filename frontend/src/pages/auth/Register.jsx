@@ -11,10 +11,10 @@ import { useAuthStore } from '@/store/authStore';
 const schema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters').max(100),
   email: z.string().email('Enter a valid email'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
+  password: z.string().min(8, 'Password must be at least 8 characters'),
   confirmPassword: z.string(),
   role: z.enum(['student', 'instructor']),
-  agreeToTerms: z.boolean().refine((val) => val, 'You must agree to the terms'),
+  agreeToTerms: z.boolean().refine((val) => val, 'Please confirm that you want to create an account'),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ['confirmPassword'],
@@ -187,10 +187,7 @@ export default function Register() {
                   className="mt-0.5 w-4 h-4 text-violet-600 border-gray-300 rounded focus:ring-violet-500"
                 />
                 <span className="text-sm text-gray-600 dark:text-gray-400">
-                  I agree to the{' '}
-                  <Link to="/" className="text-violet-600 dark:text-violet-400 hover:underline font-medium">Terms of Service</Link>
-                  {' '}and{' '}
-                  <Link to="/" className="text-violet-600 dark:text-violet-400 hover:underline font-medium">Privacy Policy</Link>
+                  I want to create an LMSPro account using the information provided above.
                 </span>
               </label>
               {errors.agreeToTerms && <p className="mt-1.5 text-xs text-red-500">{errors.agreeToTerms.message}</p>}

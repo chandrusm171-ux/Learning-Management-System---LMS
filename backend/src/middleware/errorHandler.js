@@ -2,6 +2,7 @@ export const errorHandler = (err, req, res, next) => {
   let statusCode = err.statusCode || 500;
   let message = err.message || 'Internal Server Error';
 
+  if (err.name === 'CastError') { statusCode = 400; message = 'Invalid identifier'; }
   if (err.code === 11000) {
     statusCode = 400;
     const field = Object.keys(err.keyValue)[0];
@@ -22,6 +23,7 @@ export const errorHandler = (err, req, res, next) => {
 
   if (process.env.NODE_ENV === 'development') console.error(err.stack);
 
+  if (statusCode >= 500 && process.env.NODE_ENV !== 'development') message = 'Internal server error';
   res.status(statusCode).json({
     success: false,
     message,

@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from './axios';
 
 const getToken = () => {
   try {
@@ -11,7 +11,7 @@ const getToken = () => {
 export const uploadImageAPI = async (file, onProgress) => {
   const formData = new FormData();
   formData.append('image', file);
-  const res = await axios.post('/api/v1/upload/image', formData, {
+  const res = await axios.post('/upload/image', formData, {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${getToken()}`,
@@ -26,7 +26,7 @@ export const uploadImageAPI = async (file, onProgress) => {
 export const uploadVideoAPI = async (file, onProgress) => {
   const formData = new FormData();
   formData.append('video', file);
-  const res = await axios.post('/api/v1/upload/video', formData, {
+  const res = await axios.post('/upload/video', formData, {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${getToken()}`,

@@ -12,15 +12,18 @@ export const getLessons = asyncHandler(async (req, res) => {
 });
 
 export const getLessonById = asyncHandler(async (req, res) => {
-  const lesson = await Lesson.findById(req.params.id).populate('course', 'instructor');
+  const lesson = await Lesson.findById(req.params.id).populate('course', 'instructor status isApproved');
   if (!lesson) throw new AppError('Lesson not found', 404);
 
+  const owner = req.user && (req.user.role === 'admin' || String(lesson.course.instructor) === String(req.user._id));
+  if (!owner && (lesson.course.status !== 'published' || !lesson.course.isApproved)) throw new AppError('Lesson unavailable', 404);
   // Check access
   if (!lesson.isFreePreview) {
     if (!req.user) throw new AppError('Login required', 401);
     const enrollment = await Enrollment.findOne({
       student: req.user._id,
       course: lesson.course._id,
+      status: 'active',
     });
     const isInstructor = lesson.course.instructor.toString() === req.user._id.toString();
     if (!enrollment && !isInstructor && req.user.role !== 'admin')
@@ -50,7 +53,7 @@ export const createLesson = asyncHandler(async (req, res) => {
 });
 
 export const updateLesson = asyncHandler(async (req, res) => {
-  const lesson = await Lesson.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  const lesson = await Lesson.findByIdAndUpdate(req.params.id, Object.fromEntries(Object.entries(req.body).filter(([key]) => ['title', 'description', 'order', 'isPublished', 'isFreePreview', 'type', 'videoUrl', 'videoPublicId', 'videoDuration', 'videoThumbnail', 'article', 'resources'].includes(key))), { new: true, runValidators: true });
   if (!lesson) throw new AppError('Lesson not found', 404);
   successResponse(res, { lesson }, 'Lesson updated');
 });
@@ -66,7 +69,7 @@ export const deleteLesson = asyncHandler(async (req, res) => {
 export const reorderLessons = asyncHandler(async (req, res) => {
   const { lessons } = req.body;
   await Promise.all(
-    lessons.map(({ id, order }) => Lesson.findByIdAndUpdate(id, { order }))
+    lessons.map(({ id, order }) => Lesson.findOneAndUpdate({ _id: id, section: req.params.sectionId }, { order }))
   );
   successResponse(res, null, 'Lessons reordered');
 });

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState,useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Search, SlidersHorizontal, Grid3X3, List, X, ChevronDown } from 'lucide-react';
@@ -30,12 +30,13 @@ export default function CourseCatalog() {
     limit: 12,
   });
 
-  const { data: coursesData, isLoading } = useQuery({
+  const { data: coursesData, isLoading,isError,refetch } = useQuery({
     queryKey: ['courses', filters],
     queryFn: () => getCoursesAPI(filters),
     select: (res) => res.data.data,
   });
 
+  useEffect(()=>{setFilters(v=>({...v,search:searchParams.get('search')||'',category:searchParams.get('category')||'',page:1}));},[searchParams]);
   const { data: catData } = useQuery({
     queryKey: ['categories'],
     queryFn: getCategoriesAPI,
@@ -65,7 +66,7 @@ export default function CourseCatalog() {
             <div>
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white">All Courses</h1>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                {pagination.total || 0} courses available
+                {isError ? "Catalog unavailable" : isLoading ? "Loading catalog…" : `${pagination.total || 0} courses available`}
               </p>
             </div>
             <div className="relative w-full sm:w-80">
@@ -83,7 +84,7 @@ export default function CourseCatalog() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex gap-8">
+        <div className="flex flex-col lg:flex-row gap-8">
 
           {/* Sidebar */}
           <aside className={`${filtersOpen ? 'block' : 'hidden'} lg:block w-full lg:w-64 flex-shrink-0`}>
@@ -227,7 +228,7 @@ export default function CourseCatalog() {
             )}
 
             {/* Course grid/list */}
-            {isLoading ? (
+            {isError ? <div role="alert" className="panel">Unable to load courses. <button onClick={()=>refetch()} className="underline">Retry</button></div> : isLoading ? (
               <div className={viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5' : 'space-y-4'}>
                 {[...Array(6)].map((_, i) => <CourseCardSkeleton key={i} viewMode={viewMode} />)}
               </div>

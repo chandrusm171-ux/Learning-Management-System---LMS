@@ -25,6 +25,7 @@ export default function DashboardLayout() {
     { icon: LayoutDashboard, label: 'Dashboard', to: '/dashboard' },
     { icon: BookOpen, label: 'My Courses', to: '/my-courses' },
     { icon: GraduationCap, label: 'Browse Courses', to: '/courses' },
+    { icon: GraduationCap, label: 'Certificates', to: '/certificates' },
     { icon: Bell, label: 'Notifications', to: '/notifications' },
     { icon: Settings, label: 'Settings', to: '/settings' },
   ];
@@ -77,7 +78,7 @@ export default function DashboardLayout() {
       {/* Nav */}
       <nav className="flex-1 px-3 py-4 space-y-1">
         {navItems.map(({ icon: Icon, label, to }) => (
-          <Link key={to} to={to}
+          <Link key={to} to={to} onClick={()=>setMobileOpen(false)} aria-current={isActive(to)?"page":undefined}
             className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 ${
               isActive(to)
                 ? 'bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300'
@@ -144,7 +145,7 @@ export default function DashboardLayout() {
           </div>
         </div>
 
-        <main className="flex-1 p-6 lg:p-8">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>

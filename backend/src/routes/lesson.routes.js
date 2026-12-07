@@ -1,3 +1,4 @@
+import { curriculumOwner } from '../middleware/curriculumAccess.js';
 import express from 'express';
 import {
   getLessons, getLessonById, createLesson,
@@ -7,11 +8,11 @@ import { protect, optionalAuth } from '../middleware/auth.middleware.js';
 
 const router = express.Router();
 
-router.get('/section/:sectionId', getLessons);
+router.get('/section/:sectionId', protect, curriculumOwner('section'), getLessons);
 router.get('/:id', optionalAuth, getLessonById);
-router.post('/section/:sectionId', protect, createLesson);
-router.patch('/:id', protect, updateLesson);
-router.delete('/:id', protect, deleteLesson);
-router.patch('/section/:sectionId/reorder', protect, reorderLessons);
+router.post('/section/:sectionId', protect, curriculumOwner('section'), createLesson);
+router.patch('/:id', protect, curriculumOwner('lesson'), updateLesson);
+router.delete('/:id', protect, curriculumOwner('lesson'), deleteLesson);
+router.patch('/section/:sectionId/reorder', protect, curriculumOwner('section'), reorderLessons);
 
 export default router;

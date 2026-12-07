@@ -27,7 +27,7 @@ export const createSection = asyncHandler(async (req, res) => {
 });
 
 export const updateSection = asyncHandler(async (req, res) => {
-  const section = await Section.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  const section = await Section.findByIdAndUpdate(req.params.id, Object.fromEntries(Object.entries(req.body).filter(([key]) => ['title', 'description', 'order', 'isPublished'].includes(key))), { new: true, runValidators: true });
   if (!section) throw new AppError('Section not found', 404);
   successResponse(res, { section }, 'Section updated');
 });
@@ -42,7 +42,7 @@ export const deleteSection = asyncHandler(async (req, res) => {
 export const reorderSections = asyncHandler(async (req, res) => {
   const { sections } = req.body; // [{ id, order }]
   await Promise.all(
-    sections.map(({ id, order }) => Section.findByIdAndUpdate(id, { order }))
+    sections.map(({ id, order }) => Section.findOneAndUpdate({ _id: id, course: req.params.courseId }, { order }))
   );
   successResponse(res, null, 'Sections reordered');
 });

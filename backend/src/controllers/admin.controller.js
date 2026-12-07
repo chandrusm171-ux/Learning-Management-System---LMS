@@ -47,12 +47,15 @@ export const getAllUsers = asyncHandler(async (req, res) => {
 });
 
 export const updateUserRole = asyncHandler(async (req, res) => {
-  const user = await User.findByIdAndUpdate(req.params.id, { role: req.body.role }, { new: true });
+  if(!['student','instructor','admin'].includes(req.body.role))throw new AppError('Invalid role',400);
+  if(String(req.user._id)===req.params.id)throw new AppError('Cannot change your own admin role',400);
+  const user = await User.findByIdAndUpdate(req.params.id, { role: req.body.role }, { new: true,runValidators:true });
   if (!user) throw new AppError('User not found', 404);
   successResponse(res, { user }, 'Role updated');
 });
 
 export const banUser = asyncHandler(async (req, res) => {
+  if(typeof req.body.ban!=='boolean'||String(req.user._id)===req.params.id)throw new AppError('Invalid ban operation',400);
   const user = await User.findByIdAndUpdate(
     req.params.id,
     { isBanned: req.body.ban },

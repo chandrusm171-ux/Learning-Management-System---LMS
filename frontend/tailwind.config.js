@@ -1,30 +1,4 @@
-/** @type {import('tailwindcss').Config} */
-export default {
-  darkMode: 'class',
-  content: [
-    './index.html',
-    './src/**/*.{js,jsx,ts,tsx}',
-  ],
-  theme: {
-    extend: {
-      fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-      },
-      animation: {
-        'slide-up': 'slideUp 0.4s ease-out',
-        'skeleton': 'skeleton 1.5s ease-in-out infinite',
-      },
-      keyframes: {
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        skeleton: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.4' },
-        },
-      },
-    },
-  },
-  plugins: [],
-};
+import colors from 'tailwindcss/colors';
+// Existing class names remain compatible; the violet alias now maps to the brand teal scale.
+const brand={50:'#effcf8',100:'#cef5e8',200:'#a0ead7',300:'#70d8c1',400:'#45bda8',500:'#168c80',600:'#0f766e',700:'#115e59',800:'#124c49',900:'#153b3c',950:'#102d33'};
+export default {darkMode:'class',content:['./index.html','./src/**/*.{js,jsx,ts,tsx}'],theme:{extend:{colors:{violet:brand,brand,gray:colors.slate,indigo:colors.cyan,accent:{DEFAULT:'#fbbf24',dark:'#92400e'},success:'#166534',warning:'#92400e',danger:'#b91c1c'},fontFamily:{sans:['Inter','system-ui','sans-serif']},animation:{'slide-up':'slideUp .4s ease-out','fade-in':'slideUp .35s ease-out',skeleton:'skeleton 1.5s ease-in-out infinite'},keyframes:{slideUp:{'0%':{opacity:'0',transform:'translateY(12px)'},'100%':{opacity:'1',transform:'translateY(0)'}},skeleton:{'0%, 100%':{opacity:'1'},'50%':{opacity:'.4'}}}}},plugins:[]};

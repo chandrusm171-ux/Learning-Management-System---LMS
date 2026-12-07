@@ -15,7 +15,7 @@ export default function ProgressBar({ value = 0, color = 'violet', showLabel = f
           <span>{Math.round(value)}%</span>
         </div>
       )}
-      <div className={`w-full ${heights[size]} bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden`}>
+      <div role="progressbar" aria-label="Course progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100,Math.max(0,value))} className={`w-full ${heights[size]} bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden`}>
         <div
           className={`${heights[size]} ${colors[color]} rounded-full transition-all duration-500`}
           style={{ width: `${Math.min(100, Math.max(0, value))}%` }}

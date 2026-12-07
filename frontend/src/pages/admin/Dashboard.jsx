@@ -14,7 +14,7 @@ import {
 import toast from 'react-hot-toast';
 import api from '@/api/axios';
 
-const COLORS = ['#7c3aed', '#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
+const COLORS = ['#0f766e', '#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
 
 export default function AdminDashboard() {
   const location = useLocation();
@@ -30,7 +30,7 @@ export default function AdminDashboard() {
 
   const [activeTab, setActiveTab] = useState(getActiveTab());
   const [userSearch, setUserSearch] = useState('');
-  const [newCategory, setNewCategory] = useState({ name: '', slug: '', color: '#7c3aed' });
+  const [newCategory, setNewCategory] = useState({ name: '', slug: '', color: '#0f766e' });
 
   useEffect(() => {
     setActiveTab(getActiveTab());
@@ -104,7 +104,7 @@ export default function AdminDashboard() {
     onSuccess: () => {
       toast.success('Category created!');
       queryClient.invalidateQueries(['admin-categories']);
-      setNewCategory({ name: '', slug: '', color: '#7c3aed' });
+      setNewCategory({ name: '', slug: '', color: '#0f766e' });
     },
   });
 
@@ -276,7 +276,7 @@ export default function AdminDashboard() {
                   <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
                   <YAxis tick={{ fontSize: 12, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
                   <Tooltip content={<CustomTooltip />} />
-                  <Bar dataKey="value" name="Enrollments" fill="#7c3aed" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="value" name="Enrollments" fill="#0f766e" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -571,7 +571,7 @@ export default function AdminDashboard() {
               <div key={cat._id} className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold flex-shrink-0"
-                    style={{ backgroundColor: cat.color || '#7c3aed' }}>
+                    style={{ backgroundColor: cat.color || '#0f766e' }}>
                     {cat.name?.charAt(0)}
                   </div>
                   <div>

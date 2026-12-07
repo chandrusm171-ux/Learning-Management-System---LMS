@@ -18,7 +18,8 @@ const router = express.Router();
 const storage = multer.memoryStorage();
 const upload = multer({
   storage,
-  limits: { fileSize: 500 * 1024 * 1024 }, // 500MB
+  fileFilter: (req, file, cb) => cb(null, file.fieldname === 'image' ? ['image/jpeg','image/png','image/webp'].includes(file.mimetype) : ['video/mp4','video/webm'].includes(file.mimetype)),
+  limits: { fileSize: 25 * 1024 * 1024 }, // 500MB
 });
 
 // Upload image (thumbnail)
@@ -62,7 +63,7 @@ router.post('/video', protect, restrictTo('instructor', 'admin'), upload.single(
 }));
 
 // Delete from cloudinary
-router.delete('/delete', protect, asyncHandler(async (req, res) => {
+router.delete('/delete', protect, restrictTo('admin'), asyncHandler(async (req, res) => {
   const { publicId, resourceType = 'image' } = req.body;
   await cloudinary.uploader.destroy(publicId, { resource_type: resourceType });
   successResponse(res, null, 'Deleted');

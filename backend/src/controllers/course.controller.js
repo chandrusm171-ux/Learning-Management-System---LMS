@@ -8,6 +8,9 @@ import { AppError } from '../middleware/errorHandler.js';
 import { successResponse } from '../utils/apiResponse.js';
 import slugify from 'slugify';
 
+const editable = ['title', 'subtitle', 'description', 'category', 'thumbnail', 'previewVideo', 'price', 'discountPrice', 'isFree', 'level', 'language', 'tags', 'requirements', 'objectives', 'targetAudience', 'certificate', 'welcomeMessage', 'congratsMessage'];
+const courseInput = body => Object.fromEntries(editable.filter(k => Object.hasOwn(body,k)).map(k => [k,body[k]]));
+
 // Public: get all published courses with filters
 export const getCourses = asyncHandler(async (req, res) => {
   const {
@@ -15,12 +18,15 @@ export const getCourses = asyncHandler(async (req, res) => {
     rating, sort, page = 1, limit = 12, free
   } = req.query;
 
+  if (req.query.language && typeof req.query.language !== 'string') throw new AppError('Invalid language', 400);
   const filter = { status: 'published', isApproved: true };
 
+  if (req.query.language) filter.language = req.query.language;
   if (search) filter.$text = { $search: search };
   if (category) filter.category = category;
   if (level) filter.level = level;
   if (free === 'true') filter.isFree = true;
+  if (free === 'false') filter.isFree = false;
   if (minPrice || maxPrice) {
     filter.price = {};
     if (minPrice) filter.price.$gte = Number(minPrice);
@@ -37,6 +43,7 @@ export const getCourses = asyncHandler(async (req, res) => {
   };
   const sortBy = sortOptions[sort] || { createdAt: -1 };
 
+  if (!Number.isInteger(Number(page)) || Number(page) < 1 || !Number.isInteger(Number(limit)) || Number(limit) < 1 || Number(limit) > 100) throw new AppError('Invalid pagination', 400);
   const skip = (Number(page) - 1) * Number(limit);
   const [courses, total] = await Promise.all([
     Course.find(filter)
@@ -68,6 +75,8 @@ export const getCourseBySlug = asyncHandler(async (req, res) => {
 
   if (!course) throw new AppError('Course not found', 404);
 
+  const owner = req.user && (req.user.role === 'admin' || String(course.instructor?._id || course.instructor) === String(req.user._id));
+  if (!owner && (course.status !== 'published' || !course.isApproved)) throw new AppError('Course not found', 404);
   const sections = await Section.find({ course: course._id })
     .sort('order')
     .lean();
@@ -88,6 +97,7 @@ export const getCourseBySlug = asyncHandler(async (req, res) => {
     const enrollment = await Enrollment.findOne({
       student: req.user._id,
       course: course._id,
+      status: 'active',
     });
     isEnrolled = !!enrollment;
   }
@@ -103,7 +113,7 @@ export const createCourse = asyncHandler(async (req, res) => {
     '-' + Date.now().toString().slice(-5);
 
   const course = await Course.create({
-    ...req.body,
+    ...courseInput(req.body),
     slug,
     instructor: req.user._id,
     status: 'draft',
@@ -124,11 +134,7 @@ export const updateCourse = asyncHandler(async (req, res) => {
     throw new AppError('Not authorized', 403);
   }
 
-  if (req.body.title && req.body.title !== course.title) {
-    req.body.slug = slugify(req.body.title, { lower: true, strict: true }) +
-      '-' + Date.now().toString().slice(-5);
-  }
-
+  req.body = courseInput(req.body);
   req.body.lastUpdated = new Date();
   const updated = await Course.findByIdAndUpdate(req.params.id, req.body, {
     new: true, runValidators: true,

@@ -1,0 +1,809 @@
+[
+  {
+    "category": "Python Programming",
+    "title": "Python foundations",
+    "description": "A practical introductory course covering variables and types, control flow, functions and collections, files and exceptions.",
+    "objectives": [
+      "Variables and types",
+      "Control flow",
+      "Functions and collections",
+      "Files and exceptions"
+    ],
+    "modules": [
+      {
+        "title": "Variables and types",
+        "objective": "Understand and apply variables and types",
+        "lessons": [
+          {
+            "title": "Variables and types — concepts",
+            "content": "Python names refer to objects. Integers, strings and floats represent different types; use int() to convert numeric text.",
+            "exercise": "Convert a Celsius temperature to Fahrenheit using c * 9 / 5 + 32."
+          },
+          {
+            "title": "Variables and types — practice",
+            "content": "Practice task: Convert a Celsius temperature to Fahrenheit using c * 9 / 5 + 32. Record your approach, test the result with normal and edge cases, and explain what you learned.",
+            "exercise": "Submit your solution and a short explanation."
+          }
+        ]
+      },
+      {
+        "title": "Control flow",
+        "objective": "Understand and apply control flow",
+        "lessons": [
+          {
+            "title": "Control flow — concepts",
+            "content": "Use if/elif/else for decisions and for loops to iterate over a collection. range(n) yields integers from zero through n-1.",
+            "exercise": "Write a loop that counts even integers from 1 to 100."
+          },
+          {
+            "title": "Control flow — practice",
+            "content": "Practice task: Write a loop that counts even integers from 1 to 100. Record your approach, test the result with normal and edge cases, and explain what you learned.",
+            "exercise": "Submit your solution and a short explanation."
+          }
+        ]
+      },
+      {
+        "title": "Functions and collections",
+        "objective": "Understand and apply functions and collections",
+        "lessons": [
+          {
+            "title": "Functions and collections — concepts",
+            "content": "Functions accept arguments and return values. Lists preserve order; dictionaries associate unique keys with values.",
+            "exercise": "Write a function returning a dictionary of word frequencies."
+          },
+          {
+            "title": "Functions and collections — practice",
+            "content": "Practice task: Write a function returning a dictionary of word frequencies. Record your approach, test the result with normal and edge cases, and explain what you learned.",
+            "exercise": "Submit your solution and a short explanation."
+          }
+        ]
+      },
+      {
+        "title": "Files and exceptions",
+        "objective": "Understand and apply files and exceptions",
+        "lessons": [
+          {
+            "title": "Files and exceptions — concepts",
+            "content": "Use with open(path, encoding=\"utf-8\") to close files automatically. Catch specific exceptions such as FileNotFoundError.",
+            "exercise": "Read a text file and report line counts, handling a missing file."
+          },
+          {
+            "title": "Files and exceptions — practice",
+            "content": "Practice task: Read a text file and report line counts, handling a missing file. Record your approach, test the result with normal and edge cases, and explain what you learned.",
+            "exercise": "Submit your solution and a short explanation."
+          }
+        ]
+      }
+    ],
+    "estimatedMinutes": 120,
+    "tags": [
+      "Python Programming"
+    ],
+    "requirements": [
+      "Basic computer literacy."
+    ],
+    "subtitle": "Practical concepts and guided exercises."
+  },
+  {
+    "category": "Full-Stack Development",
+    "title": "Full-stack web foundations",
+    "description": "A practical introductory course covering html and css, javascript and react, express and mongodb, authentication and deployment.",
+    "objectives": [
+      "HTML and CSS",
+      "JavaScript and React",
+      "Express and MongoDB",
+      "Authentication and deployment"
+    ],
+    "modules": [
+      {
+        "title": "HTML and CSS",
+        "objective": "Understand and apply html and css",
+        "lessons": [
+          {
+            "title": "HTML and CSS — concepts",
+            "content": "Semantic HTML describes document structure. CSS Grid arranges two-dimensional layouts; media queries adapt layouts to viewport width.",
+            "exercise": "Build a responsive course card using article, heading and link elements."
+          },
+          {
+            "title": "HTML and CSS — practice",
+            "content": "Practice task: Build a responsive course card using article, heading and link elements. Record your approach, test the result with normal and edge cases, and explain what you learned.",
+            "exercise": "Submit your solution and a short explanation."
+          }
+        ]
+      },
+      {
+        "title": "JavaScript and React",
+        "objective": "Understand and apply javascript and react",
+        "lessons": [
+          {
+            "title": "JavaScript and React — concepts",
+            "content": "React components render from props and state. Update arrays immutably to trigger predictable rendering.",
+            "exercise": "Create a searchable course list with controlled input."
+          },
+          {
+            "title": "JavaScript and React — practice",
+            "content": "Practice task: Create a searchable course list with controlled input. Record your approach, test the result with normal and edge cases, and explain what you learned.",
+            "exercise": "Submit your solution and a short explanation."
+          }
+        ]
+      },
+      {
+        "title": "Express and MongoDB",
+        "objective": "Understand and apply express and mongodb",
+        "lessons": [
+          {
+            "title": "Express and MongoDB — concepts",
+            "content": "Express routes map HTTP methods and paths to handlers. MongoDB documents can reference other documents by ObjectId.",
+            "exercise": "Implement a paginated GET endpoint for courses."
+          },
+          {
+            "title": "Express and MongoDB — practice",
+            "content": "Practice task: Implement a paginated GET endpoint for courses. Record your approach, test the result with normal and edge cases, and explain what you learned.",
+            "exercise": "Submit your solution and a short explanation."
+          }
+        ]
+      },
+      {
+        "title": "Authentication and deployment",
+        "objective": "Understand and apply authentication and deployment",
+        "lessons": [
+          {
+            "title": "Authentication and deployment — concepts",
+            "content": "Authentication establishes identity; authorization checks permissions on each resource. Keep credentials in server environment variables.",
+            "exercise": "Test that a student cannot edit an instructor course."
+          },
+          {
+            "title": "Authentication and deployment — practice",
+            "content": "Practice task: Test that a student cannot edit an instructor course. Record your approach, test the result with normal and edge cases, and explain what you learned.",
+            "exercise": "Submit your solution and a short explanation."
+          }
+        ]
+      }
+    ],
+    "estimatedMinutes": 120,
+    "tags": [
+      "Full-Stack Development"
+    ],
+    "requirements": [
+      "Basic computer literacy."
+    ],
+    "subtitle": "Practical concepts and guided exercises."
+  },
+  {
+    "category": "Machine Learning",
+    "title": "Applied machine learning foundations",
+    "description": "A practical introductory course covering data preparation, classification, regression, evaluation.",
+    "objectives": [
+      "Data preparation",
+      "Classification",
+      "Regression",
+      "Evaluation"
+    ],
+    "modules": [
+      {
+        "title": "Data preparation",
+        "objective": "Understand and apply data preparation",
+        "lessons": [
+          {
+            "title": "Data preparation — concepts",
+            "content": "Split data before fitting preprocessing to avoid leakage. Fit imputers and scalers on training data only.",
+            "exercise": "Create train and test splits and identify missing values."
+          },
+          {
+            "title": "Data preparation — practice",
+            "content": "Practice task: Create train and test splits and identify missing values. Record your approach, test the result with normal and edge cases, and explain what you learned.",
+            "exercise": "Submit your solution and a short explanation."
+          }
+        ]
+      },
+      {
+        "title": "Classification",
+        "objective": "Understand and apply classification",
+        "lessons": [
+          {
+            "title": "Classification — concepts",
+            "content": "Logistic regression estimates class probabilities. Precision measures the fraction of positive predictions that are correct; recall measures the fraction of positives recovered.",
+            "exercise": "Train a classifier and calculate a confusion matrix."
+          },
+          {
+            "title": "Classification — practice",
+            "content": "Practice task: Train a classifier and calculate a confusion matrix. Record your approach, test the result with normal and edge cases, and explain what you learned.",
+            "exercise": "Submit your solution and a short explanation."
+          }
+        ]
+      },
+      {
+        "title": "Regression",
+        "objective": "Understand and apply regression",
+        "lessons": [
+          {
+            "title": "Regression — concepts",
+            "content": "Mean absolute error averages absolute prediction errors. Compare a model against a simple baseline before tuning.",
+            "exercise": "Compare linear regression with a mean predictor."
+          },
+          {
+            "title": "Regression — practice",
+            "content": "Practice task: Compare linear regression with a mean predictor. Record your approach, test the result with normal and edge cases, and explain what you learned.",
+            "exercise": "Submit your solution and a short explanation."
+          }
+        ]
+      },
+      {
+        "title": "Evaluation",
+        "objective": "Understand and apply evaluation",
+        "lessons": [
+          {
+            "title": "Evaluation — concepts",
+            "content": "Cross-validation estimates variability across folds. Keep a final test set untouched until model selection is complete.",
+            "exercise": "Compare two models using cross-validation and document limitations."
+          },
+          {
+            "title": "Evaluation — practice",
+            "content": "Practice task: Compare two models using cross-validation and document limitations. Record your approach, test the result with normal and edge cases, and explain what you learned.",
+            "exercise": "Submit your solution and a short explanation."
+          }
+        ]
+      }
+    ],
+    "estimatedMinutes": 120,
+    "tags": [
+      "Machine Learning"
+    ],
+    "requirements": [
+      "Basic computer literacy."
+    ],
+    "subtitle": "Practical concepts and guided exercises."
+  },
+  {
+    "category": "Java Programming",
+    "title": "Java essentials: from classes to collections",
+    "description": "Write a command-line library manager using Java classes and collections. Three guided modules combine concepts with practical exercises.",
+    "subtitle": "Write a command-line library manager using Java classes and collections.",
+    "objectives": [
+      "Types and methods",
+      "Object-oriented design",
+      "Collections and exceptions"
+    ],
+    "requirements": [
+      "Basic computer literacy; a local practice environment where relevant."
+    ],
+    "tags": [
+      "Java Programming",
+      "Java essentials"
+    ],
+    "estimatedMinutes": 90,
+    "modules": [
+      {
+        "title": "Types and methods",
+        "objective": "Apply types and methods to a practical task.",
+        "lessons": [
+          {
+            "title": "Types and methods — concepts",
+            "content": "Java is statically typed: int stores whole numbers, double stores fractional values, and String stores text. A method declares its return type and parameter types. Use Integer.parseInt to parse a number, and handle NumberFormatException for invalid input.",
+            "exercise": "Write a method that converts minutes to hours and remaining minutes. Test zero and 125."
+          },
+          {
+            "title": "Types and methods — workshop",
+            "content": "Write a method that converts minutes to hours and remaining minutes. Test zero and 125.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Object-oriented design",
+        "objective": "Apply object-oriented design to a practical task.",
+        "lessons": [
+          {
+            "title": "Object-oriented design — concepts",
+            "content": "Classes combine state and behavior. Use private fields and constructor validation to protect invariants. Prefer composition when one object owns another rather than extending a class simply to reuse code.",
+            "exercise": "Create a Book class and Library class. Reject blank titles and duplicate ISBNs."
+          },
+          {
+            "title": "Object-oriented design — workshop",
+            "content": "Create a Book class and Library class. Reject blank titles and duplicate ISBNs.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Collections and exceptions",
+        "objective": "Apply collections and exceptions to a practical task.",
+        "lessons": [
+          {
+            "title": "Collections and exceptions — concepts",
+            "content": "ArrayList preserves insertion order; HashMap indexes values by keys. Use equals rather than == to compare String contents. Catch exceptions where recovery is possible, not around the entire application.",
+            "exercise": "Implement checkout and return using a map keyed by ISBN, handling missing books."
+          },
+          {
+            "title": "Collections and exceptions — workshop",
+            "content": "Implement checkout and return using a map keyed by ISBN, handling missing books.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Data Science",
+    "title": "Data science with Python: a reproducible analysis",
+    "description": "Build a reproducible exploratory report from a small tabular dataset. Three guided modules combine concepts with practical exercises.",
+    "subtitle": "Build a reproducible exploratory report from a small tabular dataset.",
+    "objectives": [
+      "Data cleaning",
+      "Exploratory statistics",
+      "Visualization and reporting"
+    ],
+    "requirements": [
+      "Basic computer literacy; a local practice environment where relevant."
+    ],
+    "tags": [
+      "Data Science",
+      "Data science with Python"
+    ],
+    "estimatedMinutes": 90,
+    "modules": [
+      {
+        "title": "Data cleaning",
+        "objective": "Apply data cleaning to a practical task.",
+        "lessons": [
+          {
+            "title": "Data cleaning — concepts",
+            "content": "Inspect types and missing values before choosing how to clean a dataset. Missing values are not automatically zero. Preserve raw data and document every transformation.",
+            "exercise": "Create a CSV with duplicate rows and missing prices, then clean it and log row counts."
+          },
+          {
+            "title": "Data cleaning — workshop",
+            "content": "Create a CSV with duplicate rows and missing prices, then clean it and log row counts.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Exploratory statistics",
+        "objective": "Apply exploratory statistics to a practical task.",
+        "lessons": [
+          {
+            "title": "Exploratory statistics — concepts",
+            "content": "Median is less sensitive to extreme values than mean. Quantiles describe distribution spread. Grouped summaries can reveal differences masked by overall averages.",
+            "exercise": "Compare median and mean prices by category and explain an outlier."
+          },
+          {
+            "title": "Exploratory statistics — workshop",
+            "content": "Compare median and mean prices by category and explain an outlier.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Visualization and reporting",
+        "objective": "Apply visualization and reporting to a practical task.",
+        "lessons": [
+          {
+            "title": "Visualization and reporting — concepts",
+            "content": "Select a chart for the question: bars compare categories, histograms show distributions, scatter plots reveal relationships. Label axes and units, and distinguish correlation from causation.",
+            "exercise": "Create a histogram and a grouped bar chart with a short evidence-based conclusion."
+          },
+          {
+            "title": "Visualization and reporting — workshop",
+            "content": "Create a histogram and a grouped bar chart with a short evidence-based conclusion.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Cloud Computing",
+    "title": "Cloud foundations and deployment",
+    "description": "Design a small service deployment with a documented rollback plan. Three guided modules combine concepts with practical exercises.",
+    "subtitle": "Design a small service deployment with a documented rollback plan.",
+    "objectives": [
+      "Cloud service models",
+      "Networking and configuration",
+      "Reliability and release"
+    ],
+    "requirements": [
+      "Basic computer literacy; a local practice environment where relevant."
+    ],
+    "tags": [
+      "Cloud Computing",
+      "Cloud foundations and deployment"
+    ],
+    "estimatedMinutes": 90,
+    "modules": [
+      {
+        "title": "Cloud service models",
+        "objective": "Apply cloud service models to a practical task.",
+        "lessons": [
+          {
+            "title": "Cloud service models — concepts",
+            "content": "IaaS gives control over machines, PaaS abstracts most infrastructure, and SaaS provides a finished application. Consider security boundaries, operational burden, and cost rather than choosing by popularity.",
+            "exercise": "Compare hosting a Node API on a VM and a managed app service."
+          },
+          {
+            "title": "Cloud service models — workshop",
+            "content": "Compare hosting a Node API on a VM and a managed app service.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Networking and configuration",
+        "objective": "Apply networking and configuration to a practical task.",
+        "lessons": [
+          {
+            "title": "Networking and configuration — concepts",
+            "content": "DNS resolves names, TLS encrypts connections, and reverse proxies route requests. Keep credentials in environment variables or secret stores. A database should not be publicly accessible unless explicitly required.",
+            "exercise": "Draw a deployment diagram showing browser, API, database and TLS boundaries."
+          },
+          {
+            "title": "Networking and configuration — workshop",
+            "content": "Draw a deployment diagram showing browser, API, database and TLS boundaries.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Reliability and release",
+        "objective": "Apply reliability and release to a practical task.",
+        "lessons": [
+          {
+            "title": "Reliability and release — concepts",
+            "content": "Health checks should identify whether a process can receive traffic. Deploy small changes, record versions, monitor errors and define rollback criteria. Backups need restore tests.",
+            "exercise": "Write a release checklist including a migration backup and rollback decision."
+          },
+          {
+            "title": "Reliability and release — workshop",
+            "content": "Write a release checklist including a migration backup and rollback decision.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "UI/UX Design",
+    "title": "Product design: from research to accessible interfaces",
+    "description": "Design and evaluate an accessible course enrollment flow. Three guided modules combine concepts with practical exercises.",
+    "subtitle": "Design and evaluate an accessible course enrollment flow.",
+    "objectives": [
+      "User needs and journeys",
+      "Visual systems",
+      "Accessibility and testing"
+    ],
+    "requirements": [
+      "Basic computer literacy; a local practice environment where relevant."
+    ],
+    "tags": [
+      "UI/UX Design",
+      "Product design"
+    ],
+    "estimatedMinutes": 90,
+    "modules": [
+      {
+        "title": "User needs and journeys",
+        "objective": "Apply user needs and journeys to a practical task.",
+        "lessons": [
+          {
+            "title": "User needs and journeys — concepts",
+            "content": "A user journey describes goals, decisions and friction across steps. Interview users about actual experiences rather than asking whether they like an imagined product. Translate findings into specific testable problems.",
+            "exercise": "Map a learner journey from catalog search to first lesson and identify three friction points."
+          },
+          {
+            "title": "User needs and journeys — workshop",
+            "content": "Map a learner journey from catalog search to first lesson and identify three friction points.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Visual systems",
+        "objective": "Apply visual systems to a practical task.",
+        "lessons": [
+          {
+            "title": "Visual systems — concepts",
+            "content": "A design token names a reusable decision such as color, type size or spacing. Build consistent hierarchy with contrast, alignment and whitespace. Do not communicate state using color alone.",
+            "exercise": "Create a small token sheet and wireframe a course card in two screen sizes."
+          },
+          {
+            "title": "Visual systems — workshop",
+            "content": "Create a small token sheet and wireframe a course card in two screen sizes.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Accessibility and testing",
+        "objective": "Apply accessibility and testing to a practical task.",
+        "lessons": [
+          {
+            "title": "Accessibility and testing — concepts",
+            "content": "Keyboard users need visible focus and logical navigation. Labels should remain visible even when inputs contain text. Test a task with a user and record completion, errors and observations.",
+            "exercise": "Test your enrollment prototype with keyboard-only navigation and document fixes."
+          },
+          {
+            "title": "Accessibility and testing — workshop",
+            "content": "Test your enrollment prototype with keyboard-only navigation and document fixes.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Cybersecurity",
+    "title": "Secure web application fundamentals",
+    "description": "Create a defensive security checklist for a small web application. Three guided modules combine concepts with practical exercises.",
+    "subtitle": "Create a defensive security checklist for a small web application.",
+    "objectives": [
+      "Threat modeling",
+      "Secure input and secrets",
+      "Monitoring and response"
+    ],
+    "requirements": [
+      "Basic computer literacy; a local practice environment where relevant."
+    ],
+    "tags": [
+      "Cybersecurity",
+      "Secure web application fundamentals"
+    ],
+    "estimatedMinutes": 90,
+    "modules": [
+      {
+        "title": "Threat modeling",
+        "objective": "Apply threat modeling to a practical task.",
+        "lessons": [
+          {
+            "title": "Threat modeling — concepts",
+            "content": "Identify assets, trust boundaries and actors. Authentication proves identity; authorization checks whether that identity may perform an action. Deny access by default and verify ownership on the server.",
+            "exercise": "Map trust boundaries for an LMS and identify unauthorized course edits as a risk."
+          },
+          {
+            "title": "Threat modeling — workshop",
+            "content": "Map trust boundaries for an LMS and identify unauthorized course edits as a risk.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Secure input and secrets",
+        "objective": "Apply secure input and secrets to a practical task.",
+        "lessons": [
+          {
+            "title": "Secure input and secrets — concepts",
+            "content": "Treat incoming values as untrusted. Validate types and lengths; avoid building executable query strings from input. Store secrets outside source control, and rotate credentials after exposure.",
+            "exercise": "Write validation rules for an enrollment endpoint and a secret-rotation checklist."
+          },
+          {
+            "title": "Secure input and secrets — workshop",
+            "content": "Write validation rules for an enrollment endpoint and a secret-rotation checklist.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Monitoring and response",
+        "objective": "Apply monitoring and response to a practical task.",
+        "lessons": [
+          {
+            "title": "Monitoring and response — concepts",
+            "content": "Log security events without passwords or tokens. Rate-limit sensitive operations, keep dependencies patched, and plan incident containment and recovery.",
+            "exercise": "Draft an incident response checklist for a compromised instructor account."
+          },
+          {
+            "title": "Monitoring and response — workshop",
+            "content": "Draft an incident response checklist for a compromised instructor account.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Database Management",
+    "title": "MongoDB and data modeling for applications",
+    "description": "Design a course enrollment data model with indexes and validation. Three guided modules combine concepts with practical exercises.",
+    "subtitle": "Design a course enrollment data model with indexes and validation.",
+    "objectives": [
+      "Documents and relationships",
+      "Indexes and queries",
+      "Safe changes and backups"
+    ],
+    "requirements": [
+      "Basic computer literacy; a local practice environment where relevant."
+    ],
+    "tags": [
+      "Database Management",
+      "MongoDB and data modeling for applications"
+    ],
+    "estimatedMinutes": 90,
+    "modules": [
+      {
+        "title": "Documents and relationships",
+        "objective": "Apply documents and relationships to a practical task.",
+        "lessons": [
+          {
+            "title": "Documents and relationships — concepts",
+            "content": "Embed small data that is read and updated together. Reference independently growing entities, such as courses and users. Avoid unbounded arrays and decide which queries matter before modeling.",
+            "exercise": "Sketch Course, User and Enrollment documents and explain their relationships."
+          },
+          {
+            "title": "Documents and relationships — workshop",
+            "content": "Sketch Course, User and Enrollment documents and explain their relationships.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Indexes and queries",
+        "objective": "Apply indexes and queries to a practical task.",
+        "lessons": [
+          {
+            "title": "Indexes and queries — concepts",
+            "content": "An index can accelerate matching and sorting but adds write and storage cost. A compound unique index can prevent duplicate enrollments. Inspect query plans rather than adding indexes blindly.",
+            "exercise": "Propose indexes for catalog filtering and unique student-course enrollment."
+          },
+          {
+            "title": "Indexes and queries — workshop",
+            "content": "Propose indexes for catalog filtering and unique student-course enrollment.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Safe changes and backups",
+        "objective": "Apply safe changes and backups to a practical task.",
+        "lessons": [
+          {
+            "title": "Safe changes and backups — concepts",
+            "content": "Add new fields with compatible defaults, deploy readers that tolerate missing fields, then backfill. Test a migration on a copy before production. Never confuse a successful backup with a verified restore.",
+            "exercise": "Write a migration and rollback plan for a new course language field."
+          },
+          {
+            "title": "Safe changes and backups — workshop",
+            "content": "Write a migration and rollback plan for a new course language field.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Generative AI",
+    "title": "Generative AI literacy and responsible workflows",
+    "description": "Evaluate a grounded question-answering workflow using a small reference document. Three guided modules combine concepts with practical exercises.",
+    "subtitle": "Evaluate a grounded question-answering workflow using a small reference document.",
+    "objectives": [
+      "Model capabilities",
+      "Grounding and retrieval",
+      "Evaluation and privacy"
+    ],
+    "requirements": [
+      "Basic computer literacy; a local practice environment where relevant."
+    ],
+    "tags": [
+      "Generative AI",
+      "Generative AI literacy and responsible workflows"
+    ],
+    "estimatedMinutes": 90,
+    "modules": [
+      {
+        "title": "Model capabilities",
+        "objective": "Apply model capabilities to a practical task.",
+        "lessons": [
+          {
+            "title": "Model capabilities — concepts",
+            "content": "Language models generate likely continuations; fluent text is not proof of accuracy. Define the task, constraints and expected format. Verify consequential claims against reliable evidence.",
+            "exercise": "Compare two prompts for summarizing a course note and check factual consistency."
+          },
+          {
+            "title": "Model capabilities — workshop",
+            "content": "Compare two prompts for summarizing a course note and check factual consistency.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Grounding and retrieval",
+        "objective": "Apply grounding and retrieval to a practical task.",
+        "lessons": [
+          {
+            "title": "Grounding and retrieval — concepts",
+            "content": "Retrieval can supply relevant source passages at inference time. Restrict retrieval to authorized material, ask for citations, and allow the system to say it lacks evidence.",
+            "exercise": "Create a small reference passage and five questions including one unanswerable question."
+          },
+          {
+            "title": "Grounding and retrieval — workshop",
+            "content": "Create a small reference passage and five questions including one unanswerable question.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Evaluation and privacy",
+        "objective": "Apply evaluation and privacy to a practical task.",
+        "lessons": [
+          {
+            "title": "Evaluation and privacy — concepts",
+            "content": "Evaluate accuracy, refusal on missing evidence and relevance using a fixed test set. Do not send private student data to a provider without permission and suitable safeguards.",
+            "exercise": "Create a rubric and score answers to your five questions, documenting failures."
+          },
+          {
+            "title": "Evaluation and privacy — workshop",
+            "content": "Create a rubric and score answers to your five questions, documenting failures.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Software Testing",
+    "title": "Practical software testing for full-stack apps",
+    "description": "Create a regression suite for a small course enrollment workflow. Three guided modules combine concepts with practical exercises.",
+    "subtitle": "Create a regression suite for a small course enrollment workflow.",
+    "objectives": [
+      "Test design",
+      "API testing",
+      "Release quality"
+    ],
+    "requirements": [
+      "Basic computer literacy; a local practice environment where relevant."
+    ],
+    "tags": [
+      "Software Testing",
+      "Practical software testing for full-stack apps"
+    ],
+    "estimatedMinutes": 90,
+    "modules": [
+      {
+        "title": "Test design",
+        "objective": "Apply test design to a practical task.",
+        "lessons": [
+          {
+            "title": "Test design — concepts",
+            "content": "Unit tests isolate business rules; integration tests check interactions; end-to-end tests exercise a real user flow. Use representative inputs, edge cases and expected failures.",
+            "exercise": "Design tests for free enrollment, duplicate enrollment and unauthorized access."
+          },
+          {
+            "title": "Test design — workshop",
+            "content": "Design tests for free enrollment, duplicate enrollment and unauthorized access.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "API testing",
+        "objective": "Apply api testing to a practical task.",
+        "lessons": [
+          {
+            "title": "API testing — concepts",
+            "content": "Assert HTTP status and response shape, but also verify database side effects. Separate test data from production, clean it up and avoid order-dependent tests.",
+            "exercise": "Write a test plan for progress updates with invalid lesson IDs."
+          },
+          {
+            "title": "API testing — workshop",
+            "content": "Write a test plan for progress updates with invalid lesson IDs.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      },
+      {
+        "title": "Release quality",
+        "objective": "Apply release quality to a practical task.",
+        "lessons": [
+          {
+            "title": "Release quality — concepts",
+            "content": "A passing build proves compilation, not complete behavior. Track flaky tests and reproduce failures. Prioritize regressions affecting security and core workflows.",
+            "exercise": "Create a release gate that includes accessibility, build and API checks."
+          },
+          {
+            "title": "Release quality — workshop",
+            "content": "Create a release gate that includes accessibility, build and API checks.\n\nWork independently, record your decisions, test at least one edge case, and write a short reflection on what you would improve.",
+            "exercise": "Save your work and compare it against the module objective."
+          }
+        ]
+      }
+    ]
+  }
+]

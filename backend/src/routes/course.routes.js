@@ -1,3 +1,4 @@
+import { curriculumOwner } from '../middleware/curriculumAccess.js';
 import express from 'express';
 import {
   getCourses, getCourseBySlug, createCourse, updateCourse,
@@ -30,9 +31,11 @@ router.get('/by-id/:id', optionalAuth, asyncHandler(async (req, res) => {
 
   if (!course) throw new AppError('Course not found', 404);
 
+  const owner = req.user && (req.user.role === 'admin' || String(course.instructor?._id || course.instructor) === String(req.user._id));
+  if (!owner && (course.status !== 'published' || !course.isApproved)) throw new AppError('Course not found', 404);
   const sections = await Section.find({ course: course._id }).sort('order').lean();
   const lessons = await Lesson.find({ course: course._id }).sort('order')
-    .select('title type videoDuration isFreePreview order section videoUrl description');
+    .select('title type videoDuration isFreePreview order section description');
 
   const curriculum = sections.map((section) => ({
     ...section,
@@ -46,6 +49,7 @@ router.get('/by-id/:id', optionalAuth, asyncHandler(async (req, res) => {
     const enrollment = await Enrollment.findOne({
       student: req.user._id,
       course: course._id,
+      status: 'active',
     });
     isEnrolled = !!enrollment;
   }
@@ -63,10 +67,10 @@ router.delete('/:id', protect, restrictTo('instructor', 'admin'), deleteCourse);
 router.patch('/:id/submit', protect, restrictTo('instructor', 'admin'), submitCourseForReview);
 
 // ── Section routes ──────────────────────────────────────────────
-router.get('/:courseId/sections', getSections);
+router.get('/:courseId/sections', protect, curriculumOwner('course'), getSections);
 router.post('/:courseId/sections', protect, restrictTo('instructor', 'admin'), createSection);
-router.patch('/sections/:id', protect, updateSection);
-router.delete('/sections/:id', protect, deleteSection);
-router.patch('/:courseId/sections/reorder', protect, reorderSections);
+router.patch('/sections/:id', protect, curriculumOwner('section'), updateSection);
+router.delete('/sections/:id', protect, curriculumOwner('section'), deleteSection);
+router.patch('/:courseId/sections/reorder', protect, curriculumOwner('course'), reorderSections);
 
 export default router;

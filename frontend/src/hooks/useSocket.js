@@ -16,8 +16,9 @@ export const useSocket = () => {
     initialized.current = true;
 
     socketInstance = io(
-      import.meta.env.VITE_SOCKET_URL || 'http://localhost:5001',
+      import.meta.env.VITE_SOCKET_URL || import.meta.env.VITE_API_URL || 'http://localhost:5001',
       {
+        auth: { token: useAuthStore.getState().token },
         withCredentials: true,
         transports: ['websocket'],
         reconnection: true,
@@ -26,24 +27,15 @@ export const useSocket = () => {
       }
     );
 
-    socketInstance.on('connect', () => {
-      console.log('🔌 Socket connected:', socketInstance.id);
-      socketInstance.emit('join-room', user._id);
-    });
-
     socketInstance.on('notification', (notification) => {
       addNotification(notification);
       // Browser notification if permission granted
-      if (Notification.permission === 'granted') {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
         new Notification(notification.title, {
           body: notification.message,
           icon: '/favicon.svg',
         });
       }
-    });
-
-    socketInstance.on('disconnect', () => {
-      console.log('❌ Socket disconnected');
     });
 
     return () => {

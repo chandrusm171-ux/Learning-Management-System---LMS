@@ -647,13 +647,14 @@ function LessonEditor({ lesson, onSave, onCancel }) {
   const [title, setTitle] = useState(lesson.title);
   const [type, setType] = useState(lesson.type || 'video');
   const [isFreePreview, setIsFreePreview] = useState(lesson.isFreePreview || false);
+  const [article, setArticle] = useState(lesson.article || '');
   const [videoUrl, setVideoUrl] = useState(lesson.videoUrl || '');
   const [videoDuration, setVideoDuration] = useState(lesson.videoDuration || 0);
   const [saving, setSaving] = useState(false);
 
   const handleSave = async () => {
     setSaving(true);
-    await onSave({ title, type, isFreePreview, videoUrl, videoDuration });
+    await onSave({ title, type, isFreePreview, videoUrl, videoDuration, article });
     setSaving(false);
   };
 
@@ -687,6 +688,7 @@ function LessonEditor({ lesson, onSave, onCancel }) {
         <span className="text-xs font-medium text-gray-700 dark:text-gray-300">Free preview (visible without enrollment)</span>
       </label>
 
+      {type === 'article' && <label className="block text-sm">Article content<textarea className="block w-full rounded-lg border p-3 dark:bg-gray-800" rows={8} value={article} onChange={e=>setArticle(e.target.value)}/></label>}
       {type === 'video' && (
         <div>
           <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">Upload Video</label>

@@ -16,13 +16,13 @@ import ProgressBar from "@/components/common/ProgressBar";
 export default function StudentDashboard() {
   const { user } = useAuthStore();
 
-  const { data: enrollmentsData, isLoading } = useQuery({
+  const { data: enrollmentsData, isLoading,isError,refetch } = useQuery({
     queryKey: ["my-enrollments"],
     queryFn: getMyEnrollmentsAPI,
     select: (res) => res.data.data?.enrollments || [],
   });
 
-  const enrollments = enrollmentsData || [];
+  const enrollments = (enrollmentsData || []).filter(e=>e.course);
   const completed = enrollments.filter((e) => e.isCompleted).length;
   const inProgress = enrollments.filter((e) => !e.isCompleted).length;
   const avgProgress = enrollments.length
@@ -62,6 +62,7 @@ export default function StudentDashboard() {
     },
   ];
 
+  if(isError)return <div className="panel" role="alert">Unable to load your learning dashboard. <button onClick={()=>refetch()} className="underline">Retry</button></div>;
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Welcome */}
@@ -195,14 +196,7 @@ export default function StudentDashboard() {
                       lessons
                     </span>
                     <Link
-                      to={`/courses/${enrollment.course?.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-violet-600 dark:text-violet-400 hover:underline"
-                    >
-                      <Play className="w-3 h-3" />
-                      {enrollment.isCompleted ? "Review" : "Continue"}
-                    </Link>
-                    <Link
-                      to={`/learn/${enrollment.course?._id}`}
+                      to={`/learn/${enrollment.course?._id}${enrollment.lastAccessedLesson?`/${enrollment.lastAccessedLesson}`:""}`}
                       className="inline-flex items-center gap-1 text-xs font-medium text-violet-600 dark:text-violet-400 hover:underline"
                     >
                       <Play className="w-3 h-3" />

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import api from "@/api/axios";
 import toast from "react-hot-toast";
 import {
   Star,
@@ -36,6 +37,10 @@ function EnrollCard({
   onEnroll,
   formatDuration,
 }) {
+  const {user,isAuthenticated,updateUser}=useAuthStore();const navigate=useNavigate();
+  const saved=user?.wishlist?.some(x=>String(x?._id||x)===course._id);
+  const wishlist=useMutation({mutationFn:()=>api.patch(`/users/wishlist/${course._id}`),onSuccess:r=>{updateUser({wishlist:r.data.data.wishlist});toast.success('Wishlist updated');}});
+  async function share(){try{if(navigator.share)await navigator.share({title:course.title,url:location.href});else {await navigator.clipboard.writeText(location.href);toast.success('Course link copied');}}catch(e){if(e.name!=='AbortError')toast.error('Copy the URL from your address bar.');}}
   return (
     <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xl overflow-hidden">
       {course.thumbnail && (
@@ -45,16 +50,12 @@ function EnrollCard({
             alt={course.title}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center shadow-lg cursor-pointer hover:scale-110 transition-transform">
-              <Play className="w-5 h-5 text-violet-600 fill-current ml-0.5" />
-            </div>
-          </div>
+
         </div>
       )}
       <div className="p-5">
         <div className="flex items-baseline gap-2 mb-4">
-          {course.isFree || course.price === 0 ? (
+          {course.isFree ? (
             <span className="text-3xl font-extrabold text-green-600">Free</span>
           ) : (
             <>
@@ -80,21 +81,21 @@ function EnrollCard({
         ) : (
           <button
             onClick={onEnroll}
-            disabled={isLoading}
+            disabled={isLoading||!course.isFree}
             className="w-full flex items-center justify-center gap-2 py-3 bg-violet-600 hover:bg-violet-700 disabled:bg-violet-400 text-white font-semibold rounded-xl transition-colors shadow-lg shadow-violet-200 dark:shadow-violet-900/30"
           >
             {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
-            {course.isFree || course.price === 0
+            {course.isFree
               ? "Enroll for free"
-              : "Buy now"}
+              : "Paid enrollment unavailable"}
           </button>
         )}
 
         <div className="flex gap-2 mt-3">
-          <button className="flex-1 flex items-center justify-center gap-1.5 py-2 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:border-violet-400 transition-colors">
-            <Heart className="w-4 h-4" /> Wishlist
+          <button onClick={()=>isAuthenticated?wishlist.mutate():navigate("/login",{state:{from:{pathname:location.pathname}}})} disabled={wishlist.isPending} aria-pressed={Boolean(saved)} className="flex-1 flex items-center justify-center gap-1.5 py-2 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:border-violet-400 transition-colors">
+            <Heart className="w-4 h-4" /> {saved?"Saved":"Wishlist"}
           </button>
-          <button className="flex-1 flex items-center justify-center gap-1.5 py-2 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:border-violet-400 transition-colors">
+          <button onClick={share} className="flex-1 flex items-center justify-center gap-1.5 py-2 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:border-violet-400 transition-colors">
             <Share2 className="w-4 h-4" /> Share
           </button>
         </div>
@@ -107,11 +108,11 @@ function EnrollCard({
             {[
               {
                 icon: Clock,
-                text: `${formatDuration(course.totalDuration)} of video content`,
+                text: course.totalDuration ? `${formatDuration(course.totalDuration)} of video content` : course.estimatedMinutes ? `${course.estimatedMinutes} min estimated study` : "Self-paced learning",
               },
               { icon: BookOpen, text: `${course.totalLessons || 0} lessons` },
-              { icon: Globe, text: "Full lifetime access" },
-              { icon: Award, text: "Certificate of completion" },
+              { icon: Globe, text: "Self-paced access" },
+              ...(course.certificate?[{ icon: Award, text: "Certificate of completion" }]:[]),
             ].map(({ icon: Icon, text }) => (
               <li
                 key={text}
@@ -130,11 +131,13 @@ function EnrollCard({
 
 export default function CourseDetail() {
   const { slug } = useParams();
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated,user } = useAuthStore();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [openSections, setOpenSections] = useState([0]);
   const [activeTab, setActiveTab] = useState("overview");
+  const [review,setReview]=useState({rating:5,comment:''});
+  const reviewMutation=useMutation({mutationFn:()=>api.post(`/reviews/${data.course._id}`,review),onSuccess:()=>{toast.success('Review submitted');setReview({rating:5,comment:''});queryClient.invalidateQueries({queryKey:['reviews',data.course._id]});queryClient.invalidateQueries({queryKey:['course',slug]});}});
 
   const { data, isLoading } = useQuery({
     queryKey: ["course", slug],
@@ -153,8 +156,9 @@ export default function CourseDetail() {
     mutationFn: () => enrollCourseAPI(data?.course?._id),
     onSuccess: () => {
       toast.success("Successfully enrolled!");
-      queryClient.invalidateQueries(["course", slug]);
-      navigate("/dashboard");
+      queryClient.invalidateQueries({queryKey:["course",slug]});
+      queryClient.invalidateQueries({queryKey:["my-enrollments"]});
+      navigate(`/learn/${data.course._id}`);
     },
   });
 
@@ -502,6 +506,7 @@ export default function CourseDetail() {
                     <p className="text-xs text-gray-500 mt-1">Course rating</p>
                   </div>
                 </div>
+                {isEnrolled && !reviews.some(r=>r.student?._id===user?._id) && <form className="panel mb-5 space-y-3" onSubmit={e=>{e.preventDefault();reviewMutation.mutate();}}><h3 className="font-bold">Share your experience</h3><label className="block">Rating <select className="border rounded p-2 dark:bg-gray-800" value={review.rating} onChange={e=>setReview(v=>({...v,rating:Number(e.target.value)}))}>{[5,4,3,2,1].map(n=><option key={n}>{n}</option>)}</select></label><label className="block">Review<textarea className="w-full border rounded p-3 dark:bg-gray-800" maxLength={2000} required value={review.comment} onChange={e=>setReview(v=>({...v,comment:e.target.value}))}/></label><button className="action" disabled={reviewMutation.isPending}>Submit review</button></form>}
                 <div className="space-y-5">
                   {reviews.length === 0 ? (
                     <p className="text-center text-gray-500 py-8">

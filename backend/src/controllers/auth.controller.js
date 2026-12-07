@@ -7,6 +7,7 @@ import { successResponse } from '../utils/apiResponse.js';
 export const register = asyncHandler(async (req, res) => {
   const { name, email, password, role } = req.body;
 
+  if (typeof name !== 'string' || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || typeof password !== 'string' || password.length < 8 || Buffer.byteLength(password) > 72) throw new AppError('Valid name, email and password (8–72 bytes) required', 400);
   const exists = await User.findOne({ email });
   if (exists) throw new AppError('Email already registered', 400);
 
@@ -22,13 +23,14 @@ export const register = asyncHandler(async (req, res) => {
 export const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
+  if (typeof email !== 'string' || typeof password !== 'string') throw new AppError('Invalid credentials', 401);
   const user = await User.findOne({ email }).select('+password');
   if (!user || !user.password) throw new AppError('Invalid credentials', 401);
 
   const isMatch = await user.comparePassword(password);
   if (!isMatch) throw new AppError('Invalid credentials', 401);
 
-  if (user.isBanned) throw new AppError('Account has been banned', 403);
+  if (user.isBanned || !user.isActive) throw new AppError('Account has been banned', 403);
 
   user.lastLogin = new Date();
   await user.save({ validateBeforeSave: false });
@@ -56,6 +58,7 @@ export const updateMe = asyncHandler(async (req, res) => {
 
 export const changePassword = asyncHandler(async (req, res) => {
   const { currentPassword, newPassword } = req.body;
+  if(typeof currentPassword!=='string'||typeof newPassword!=='string'||newPassword.length<8||Buffer.byteLength(newPassword)>72) throw new AppError('Valid password of 8–72 bytes required',400);
   const user = await User.findById(req.user._id).select('+password');
 
   const isMatch = await user.comparePassword(currentPassword);

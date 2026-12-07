@@ -72,7 +72,7 @@ export default function Navbar() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
               <input
                 type="text"
-                placeholder="Search for courses..."
+                aria-label="Search for courses" placeholder="Search for courses..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 text-sm bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-violet-500 focus:bg-white dark:focus:bg-gray-700 rounded-full outline-none transition-all text-gray-900 dark:text-white placeholder-gray-400"

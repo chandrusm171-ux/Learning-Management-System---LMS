@@ -20,7 +20,7 @@ export default function CoursePlayer() {
   const { user } = useAuthStore();
   const { isDark, toggleDark } = useUIStore();
 
-  const [currentLessonId, setCurrentLessonId] = useState(lessonId || null);
+  const [currentLessonId, setCurrentLessonId] = useState(null);
   const [currentLesson, setCurrentLesson] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [openSections, setOpenSections] = useState([]);
@@ -29,6 +29,8 @@ export default function CoursePlayer() {
   const [videoTime, setVideoTime] = useState(0);
   const [lessonLoading, setLessonLoading] = useState(false);
   const videoRef = useRef(null);
+  const lastSaved = useRef(0);
+  const requested = useRef(null);
 
   const { data: courseData, isLoading: courseLoading } = useQuery({
     queryKey: ['course-player', courseId],
@@ -36,7 +38,7 @@ export default function CoursePlayer() {
     select: (res) => res.data.data,
   });
 
-  const { data: enrollment, refetch: refetchProgress } = useQuery({
+  const { data: enrollment, isPending:enrollmentPending, refetch: refetchProgress } = useQuery({
     queryKey: ['enrollment-progress', courseId],
     queryFn: () => getEnrollmentProgressAPI(courseId),
     select: (res) => res.data.data?.enrollment,
@@ -72,61 +74,38 @@ export default function CoursePlayer() {
     }
   }, [curriculum.length]);
 
-  // Auto-load first lesson
   useEffect(() => {
-    if (!currentLessonId && curriculum.length > 0) {
-      const firstLesson = curriculum[0]?.lessons?.[0];
-      if (firstLesson) {
-        loadLesson(firstLesson._id);
-      }
-    }
-  }, [curriculum.length]);
-
-  // Load lesson when URL lessonId changes
-  useEffect(() => {
-    if (lessonId && lessonId !== currentLessonId) {
-      loadLesson(lessonId);
-    }
-  }, [lessonId]);
+    if (!courseData || enrollmentPending) return;
+    const all=curriculum.flatMap(s=>s.lessons||[]);
+    const saved=enrollment?.lastAccessedLesson?._id || enrollment?.lastAccessedLesson;
+    const id=lessonId || saved || all[0]?._id;
+    if(id && all.some(l=>l._id===id) && id!==currentLessonId) loadLesson(id);
+  }, [courseData, enrollmentPending, lessonId, courseId]);
 
   const loadLesson = async (id) => {
-    if (!id) return;
+    if (!id || requested.current===id) return;
+    requested.current=id;
     setLessonLoading(true);
     try {
-      const res = await getLessonAPI(id);
-      setCurrentLesson(res.data.data?.lesson);
-      setCurrentLessonId(id);
-      navigate(`/learn/${courseId}/${id}`, { replace: true });
-    } catch (err) {
-      toast.error('Cannot access this lesson. Please enroll first.');
-    } finally {
-      setLessonLoading(false);
-    }
+      const res=await getLessonAPI(id);
+      if(requested.current!==id)return;
+      const lesson=res.data.data.lesson;
+      if(String(lesson.course?._id||lesson.course)!==courseId) throw new Error('Lesson belongs to another course');
+      setCurrentLesson(lesson);setCurrentLessonId(id);lastSaved.current=0;setVideoTime(0);
+      navigate(`/learn/${courseId}/${id}`,{replace:true});
+    } catch { if(requested.current===id) {setCurrentLesson(null);setCurrentLessonId(null);toast.error('Unable to open this lesson.');} }
+    finally {if(requested.current===id){setLessonLoading(false);requested.current=null;}}
   };
-
   const markComplete = () => {
-    if (!currentLessonId) return;
-    updateProgressMutation.mutate({
-      lessonId: currentLessonId,
-      completed: true,
-      lastPosition: videoRef.current?.currentTime || 0,
-    });
-    toast.success('Lesson marked as complete! ✓');
+    if (!currentLessonId || !enrollment || updateProgressMutation.isPending) return;
+    updateProgressMutation.mutate({lessonId:currentLessonId,completed:true,lastPosition:videoRef.current?.currentTime||0},{onSuccess:()=>toast.success('Lesson marked complete')});
   };
-
   const handleVideoProgress = () => {
-    if (!videoRef.current || !currentLessonId) return;
-    const time = videoRef.current.currentTime;
-    setVideoTime(time);
-    const duration = videoRef.current.duration;
-    if (duration && time / duration > 0.9) {
-      updateProgressMutation.mutate({
-        lessonId: currentLessonId,
-        completed: true,
-        lastPosition: time,
-        watchedDuration: Math.round(time),
-      });
-    }
+    if(!videoRef.current||!currentLessonId)return;
+    const time=videoRef.current.currentTime;setVideoTime(time);
+    if(!enrollment||updateProgressMutation.isPending)return;
+    const now=Date.now();if(now-lastSaved.current<15000)return;lastSaved.current=now;
+    updateProgressMutation.mutate({lessonId:currentLessonId,lastPosition:time,watchedDuration:Math.round(time)});
   };
 
   const isLessonCompleted = (id) => {
@@ -162,7 +141,7 @@ export default function CoursePlayer() {
 
   if (courseLoading) {
     return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center">
+      <div className="min-h-[100dvh] bg-gray-950 flex items-center justify-center">
         <div className="text-center text-white space-y-3">
           <div className="w-12 h-12 border-4 border-violet-600 border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-gray-400 text-sm">Loading course...</p>
@@ -173,7 +152,7 @@ export default function CoursePlayer() {
 
   if (!course) {
     return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center">
+      <div className="min-h-[100dvh] bg-gray-950 flex items-center justify-center">
         <div className="text-center text-white">
           <h2 className="text-xl font-bold mb-2">Course not found</h2>
           <Link to="/dashboard" className="text-violet-400 hover:underline text-sm">
@@ -188,7 +167,7 @@ export default function CoursePlayer() {
   const currentLessonIndex = allLessons.findIndex((l) => l._id === currentLessonId);
 
   return (
-    <div className="flex flex-col h-screen bg-gray-950 text-white overflow-hidden">
+    <div className="flex flex-col h-[100dvh] bg-gray-950 text-white overflow-hidden">
 
       {/* Top navbar */}
       <header className="flex items-center justify-between px-4 h-14 bg-gray-900 border-b border-gray-800 flex-shrink-0 z-20">
@@ -255,7 +234,9 @@ export default function CoursePlayer() {
             ) : currentLesson?.videoUrl ? (
               <div className="bg-black w-full">
                 <video
+                  key={currentLessonId}
                   ref={videoRef}
+                  onLoadedMetadata={()=>{const position=enrollment?.progress?.find(p=>p.lesson===currentLessonId)?.lastPosition||0;if(videoRef.current&&position<videoRef.current.duration)videoRef.current.currentTime=position;}}
                   src={currentLesson.videoUrl}
                   controls
                   className="w-full"
@@ -301,7 +282,7 @@ export default function CoursePlayer() {
                   </div>
                   <button
                     onClick={markComplete}
-                    disabled={isLessonCompleted(currentLessonId) || updateProgressMutation.isPending}
+                    disabled={!enrollment || isLessonCompleted(currentLessonId) || updateProgressMutation.isPending}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all flex-shrink-0 ${
                       isLessonCompleted(currentLessonId)
                         ? 'bg-green-900/30 text-green-400 border border-green-800 cursor-default'
@@ -362,8 +343,8 @@ export default function CoursePlayer() {
                     </p>
                     {currentLesson.article && (
                       <div
-                        className="text-sm text-gray-300 leading-relaxed mt-4 pt-4 border-t border-gray-800"
-                        dangerouslySetInnerHTML={{ __html: currentLesson.article }}
+                        className="text-base whitespace-pre-wrap break-words text-gray-200 leading-relaxed mt-4 pt-4 border-t border-gray-800"
+                        children={currentLesson.article}
                       />
                     )}
                     <div className="pt-4 border-t border-gray-800">

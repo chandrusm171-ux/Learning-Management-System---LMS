@@ -1,4 +1,8 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, Link, useLocation } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
+import Settings from "@/pages/student/Settings";
+import Notifications from "@/pages/student/Notifications";
+import Certificates, { VerifyCertificate } from "@/pages/student/Certificates";
 import { useEffect } from "react";
 import { useAuthStore } from "@/store/authStore";
 import { useUIStore } from "@/store/uiStore";
@@ -19,7 +23,8 @@ import { useSocket } from '@/hooks/useSocket';
 
 const ProtectedRoute = ({ children, roles }) => {
   const { isAuthenticated, user } = useAuthStore();
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  const location=useLocation();
+  if (!isAuthenticated) return <Navigate to="/login" state={{from:{pathname:location.pathname}}} replace />;
   if (roles && !roles.includes(user?.role)) return <Navigate to="/" replace />;
   return children;
 };
@@ -33,17 +38,24 @@ export default function App() {
   }, [isDark]);
 
   return (
-    <BrowserRouter>
+    <MotionConfig reducedMotion="user"><BrowserRouter>
       <Routes>
         {/* Public routes */}
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/courses" element={<CourseCatalog />} />
           <Route path="/courses/:slug" element={<CourseDetail />} />
+          <Route path="/certificates/verify/:id" element={<VerifyCertificate />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
         </Route>
 
+        <Route element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
+          <Route path="/profile" element={<Settings />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/notifications" element={<Notifications />} />
+          <Route path="/certificates" element={<Certificates />} />
+        </Route>
         {/* Student routes */}
         <Route
           path="/dashboard"
@@ -96,6 +108,8 @@ export default function App() {
         >
           <Route path="dashboard" element={<InstructorDashboard />} />
           <Route path="courses" element={<InstructorDashboard />} />
+          <Route path="students" element={<InstructorDashboard />} />
+          <Route path="analytics" element={<InstructorDashboard />} />
           <Route path="courses/create" element={<CourseBuilder />} />
           <Route path="courses/:id/edit" element={<CourseBuilder />} />
         </Route>
@@ -117,8 +131,8 @@ export default function App() {
           {/* ADD THIS */}
         </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<div className="max-w-lg mx-auto p-8"><h1 className="text-3xl font-bold mb-4">Page not found</h1><Link className="action" to="/">Back to home</Link></div>} />
       </Routes>
-    </BrowserRouter>
+    </BrowserRouter></MotionConfig>
   );
 }

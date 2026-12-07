@@ -11,7 +11,7 @@ import api from '@/api/axios';
 export default function InstructorDashboard() {
   const { user } = useAuthStore();
 
-  const { data: analyticsData, isLoading } = useQuery({
+  const { data: analyticsData, isLoading,isError,refetch } = useQuery({
     queryKey: ['instructor-analytics'],
     queryFn: () => api.get('/courses/analytics'),
     select: (res) => res.data.data,
@@ -22,9 +22,9 @@ export default function InstructorDashboard() {
   const recentEnrollments = analyticsData?.recentEnrollments || [];
 
   const stats = [
-    { label: 'Total Students', value: summary.totalStudents || 0, icon: Users, color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400', trend: '+12%' },
-    { label: 'Total Revenue', value: `₹${(summary.totalRevenue || 0).toLocaleString()}`, icon: DollarSign, color: 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400', trend: '+8%' },
-    { label: 'Avg Rating', value: summary.avgRating || '0.0', icon: Star, color: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400', trend: '+0.2' },
+    { label: 'Total Students', value: summary.totalStudents || 0, icon: Users, color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400', trend: '' },
+    { label: 'Total Revenue', value: `₹${(summary.totalRevenue || 0).toLocaleString()}`, icon: DollarSign, color: 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400', trend: '' },
+    { label: 'Avg Rating', value: summary.avgRating || '0.0', icon: Star, color: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400', trend: '' },
     { label: 'Total Courses', value: summary.totalCourses || 0, icon: BookOpen, color: 'bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400', trend: '' },
   ];
 
@@ -35,6 +35,7 @@ export default function InstructorDashboard() {
     rejected: 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400',
   };
 
+  if(isError)return <div className="panel" role="alert">Unable to load instructor analytics. <button onClick={()=>refetch()} className="underline">Retry</button></div>;
   return (
     <div className="space-y-8 animate-fade-in">
 
@@ -178,10 +179,10 @@ export default function InstructorDashboard() {
           <div className="mt-4 p-4 bg-gradient-to-br from-violet-600 to-blue-600 rounded-2xl text-white">
             <div className="flex items-center gap-2 mb-2">
               <BarChart2 className="w-4 h-4" />
-              <span className="text-sm font-semibold">This month</span>
+              <span className="text-sm font-semibold">Recent activity</span>
             </div>
             <p className="text-3xl font-extrabold">{recentEnrollments.length}</p>
-            <p className="text-violet-200 text-sm">new enrollments</p>
+            <p className="text-violet-200 text-sm">recent enrollments (up to 10)</p>
           </div>
         </div>
       </div>

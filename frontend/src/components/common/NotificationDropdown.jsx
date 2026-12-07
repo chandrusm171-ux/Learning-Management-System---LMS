@@ -27,16 +27,13 @@ export default function NotificationDropdown() {
   const dropdownRef = useRef(null);
   const { notifications, unreadCount, setNotifications, markAsRead, markAllAsRead, removeNotification } = useNotificationStore();
 
-  const { isLoading, refetch } = useQuery({
+  const { data:response,isLoading, refetch } = useQuery({
     queryKey: ['notifications'],
     queryFn: () => api.get('/notifications'),
-    onSuccess: (res) => {
-      const data = res.data.data;
-      setNotifications(data.notifications || []);
-    },
     refetchInterval: 30000,
   });
 
+  useEffect(()=>{if(response) setNotifications(response.data.data.notifications||[]);},[response,setNotifications]);
   const markReadMutation = useMutation({
     mutationFn: (id) => api.patch(`/notifications/${id}/read`),
     onSuccess: (_, id) => markAsRead(id),

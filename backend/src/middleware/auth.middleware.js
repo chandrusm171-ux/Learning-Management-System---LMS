@@ -15,7 +15,7 @@ export const protect = asyncHandler(async (req, res, next) => {
   const decoded = jwt.verify(token, process.env.JWT_SECRET);
   const user = await User.findById(decoded.id).select('-password');
   if (!user) throw new AppError('User not found', 401);
-  if (user.isBanned) throw new AppError('Account banned', 403);
+  if (user.isBanned || !user.isActive) throw new AppError('Account banned', 403);
 
   req.user = user;
   next();
