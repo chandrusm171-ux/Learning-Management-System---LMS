@@ -41,9 +41,31 @@ app.use(helmet());
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 200 });
 app.use('/api', limiter);
 
+const allowedOrigins = [
+  ...(process.env.CLIENT_URL || '')
+    .split(',')
+    .map(url => url.trim().replace(/\/$/, ''))
+    .filter(Boolean),
+
+  ...(process.env.NODE_ENV !== 'production'
+    ? [
+        'http://localhost:5173',
+        'http://localhost:3000'
+      ]
+    : [])
+];
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ''))) {
+      return callback(null, true);
+    }
+
+    return callback(new Error('CORS: Origin not allowed'));
+  },
   credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
 app.post('/api/v1/payments/webhook',express.raw({type:'application/json',limit:'256kb'}),paymentWebhook);
@@ -77,34 +99,4 @@ app.use('/api/v1/admin', adminRoutes);
 
 app.use('/api', (req,res)=>res.status(404).json({success:false,message:'API route not found'}));
 app.use(errorHandler);
-
-const allowedOrigins = [
-  ...(process.env.CLIENT_URL || '')
-    .split(',')
-    .map(url => url.trim().replace(/\/$/, ''))
-    .filter(Boolean),
-
-  ...(process.env.NODE_ENV !== 'production'
-    ? ['http://localhost:5173', 'http://localhost:3000']
-    : [])
-];
-
-app.use(cors({
-  origin: (origin, callback) => {
-    // Allow requests without an Origin header
-    if (!origin) {
-      return callback(null, true);
-    }
-
-    if (allowedOrigins.includes(origin.replace(/\/$/, ''))) {
-      return callback(null, true);
-    }
-
-    return callback(new Error('CORS: Origin not allowed'));
-  },
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
-}));
-
 export default app;
