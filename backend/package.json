@@ -8,7 +8,10 @@
     "seed": "node src/seed.js",
     "test": "node --test",
     "seed:publish": "node src/seed.js --publish",
-    "admin:create": "node src/createAdmin.js"
+    "admin:create": "node src/createAdmin.js",
+    "seed:assessments": "node src/seedAssessments.js",
+    "db:check": "node src/scripts/check-db.js",
+    "ai:check": "node src/scripts/check-ai.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

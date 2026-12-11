@@ -5,7 +5,7 @@ services:
     rootDir: backend
     buildCommand: npm ci
     startCommand: npm start
-    healthCheckPath: /api/health
+    healthCheckPath: /api/ready
     envVars:
       - key: NODE_ENV
         value: production
@@ -17,3 +17,11 @@ services:
         generateValue: true
       - key: CLIENT_URL
         sync: false
+      - key: AI_ENABLED
+        value: 'false'
+      - key: PAYMENTS_ENABLED
+        value: 'false'
+      - key: PAYMENTS_ALLOW_LIVE
+        value: 'false'
+      - key: TRUST_PROXY
+        value: '1'

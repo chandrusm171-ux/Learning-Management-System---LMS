@@ -33,9 +33,12 @@ export const getAllUsers = asyncHandler(async (req, res) => {
   const { role, search, page = 1, limit = 20 } = req.query;
   const filter = {};
   if (role) filter.role = role;
+  if(!Number.isInteger(Number(page))||Number(page)<1||Number(page)>10000||!Number.isInteger(Number(limit))||Number(limit)<1||Number(limit)>100)throw new AppError('Invalid pagination',400);
+  if(search && (typeof search!=='string'||search.length>100))throw new AppError('Invalid search',400);
+  const escaped=typeof search==='string'?search.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'):'';
   if (search) filter.$or = [
-    { name: { $regex: search, $options: 'i' } },
-    { email: { $regex: search, $options: 'i' } },
+    { name: { $regex: escaped, $options: 'i' } },
+    { email: { $regex: escaped, $options: 'i' } },
   ];
 
   const [users, total] = await Promise.all([

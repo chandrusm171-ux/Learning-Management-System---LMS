@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -8,6 +9,13 @@ import hpp from 'hpp';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 
+import aiRoutes from './routes/ai.routes.js';
+import paymentRoutes, {paymentWebhook} from './routes/payment.routes.js';
+import mongoose from 'mongoose';
+import communityRoutes from './routes/community.routes.js';
+import rewardsRoutes from './routes/rewards.routes.js';
+import learningDashboardRoutes from './routes/learningDashboard.routes.js';
+import assessmentRoutes from './routes/assessment.routes.js';
 import certificateRoutes from './routes/certificate.routes.js';
 import uploadRoutes from './routes/upload.routes.js';
 import discoveryRoutes from './routes/discovery.routes.js';
@@ -25,6 +33,8 @@ dotenv.config();
 
 const app = express();
 
+app.disable('x-powered-by');
+if(process.env.TRUST_PROXY === '1') app.set('trust proxy',1);
 app.use(helmet());
 
 
@@ -36,6 +46,7 @@ app.use(cors({
   credentials: true,
 }));
 
+app.post('/api/v1/payments/webhook',express.raw({type:'application/json',limit:'256kb'}),paymentWebhook);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(mongoSanitize());
@@ -45,6 +56,13 @@ app.use(morgan('dev'));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
+app.get('/api/ready', (req,res)=>res.status(mongoose.connection.readyState===1?200:503).json({status:mongoose.connection.readyState===1?'ready':'unavailable'}));
+app.use('/api/v1/ai', aiRoutes);
+app.use('/api/v1/payments', paymentRoutes);
+app.use('/api/v1/community', communityRoutes);
+app.use('/api/v1/rewards', rewardsRoutes);
+app.use('/api/v1/assessments', assessmentRoutes);
+app.use('/api/v1/learning-dashboard',learningDashboardRoutes);
 app.use('/api/v1/certificates', certificateRoutes);
 app.use('/api/v1/upload', uploadRoutes);
 app.use('/api/v1/discovery', discoveryRoutes);
@@ -57,6 +75,7 @@ app.use('/api/v1/notifications', notificationRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/admin', adminRoutes);
 
+app.use('/api', (req,res)=>res.status(404).json({success:false,message:'API route not found'}));
 app.use(errorHandler);
 
 export default app;

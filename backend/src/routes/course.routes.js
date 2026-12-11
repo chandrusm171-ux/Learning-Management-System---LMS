@@ -34,7 +34,7 @@ router.get('/by-id/:id', optionalAuth, asyncHandler(async (req, res) => {
   const owner = req.user && (req.user.role === 'admin' || String(course.instructor?._id || course.instructor) === String(req.user._id));
   if (!owner && (course.status !== 'published' || !course.isApproved)) throw new AppError('Course not found', 404);
   const sections = await Section.find({ course: course._id }).sort('order').lean();
-  const lessons = await Lesson.find({ course: course._id }).sort('order')
+  const lessons = await Lesson.find({ course: course._id, ...(!owner&&!course.isFree?{isPublished:true}:{}) }).sort('order')
     .select('title type videoDuration isFreePreview order section description');
 
   const curriculum = sections.map((section) => ({

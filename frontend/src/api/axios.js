@@ -23,12 +23,13 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (res) => res,
   (err) => {
-    const message = err.response?.data?.message || 'Something went wrong';
+    const unavailable = !err.response || [502, 503, 504].includes(err.response.status);
+    const message = err.response?.data?.message || (unavailable ? 'Backend unavailable. Check that the API and MongoDB are running, then retry.' : 'Something went wrong');
     if (err.response?.status === 401 && !/\/auth\/(login|register)$/.test(err.config?.url||'')) {
       localStorage.removeItem('lms-auth');
       window.location.href = '/login';
     } else if (err.response?.status !== 404) {
-      toast.error(message);
+      toast.error(message, { id: unavailable ? "backend-unavailable" : undefined });
     }
     return Promise.reject(err);
   }

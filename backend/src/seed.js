@@ -1,3 +1,4 @@
+import { mongoOptions } from './config/db.js';
 import 'dotenv/config';
 import mongoose from 'mongoose';
 import slugify from 'slugify';
@@ -13,7 +14,7 @@ const email = process.env.SEED_INSTRUCTOR_EMAIL?.trim().toLowerCase();
 const publish = process.argv.includes('--publish');
 async function run(){
  if (!process.env.MONGODB_URI || !email) throw new Error('Set MONGODB_URI and SEED_INSTRUCTOR_EMAIL in backend/.env.');
- await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000});
+ await mongoose.connect(process.env.MONGODB_URI,mongoOptions());
  try {
  let instructor = await User.findOne({email});
  if (!instructor && process.env.SEED_INSTRUCTOR_PASSWORD) {

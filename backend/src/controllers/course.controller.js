@@ -2,6 +2,7 @@ import Course from '../models/Course.model.js';
 import Category from '../models/Category.model.js';
 import Section from '../models/Section.model.js';
 import Lesson from '../models/Lesson.model.js';
+import Payment from '../models/Payment.model.js';
 import Enrollment from '../models/Enrollment.model.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { AppError } from '../middleware/errorHandler.js';
@@ -81,7 +82,7 @@ export const getCourseBySlug = asyncHandler(async (req, res) => {
     .sort('order')
     .lean();
 
-  const lessons = await Lesson.find({ course: course._id })
+  const lessons = await Lesson.find({ course: course._id, ...(!owner&&!course.isFree?{isPublished:true}:{}) })
     .sort('order')
     .select('title type videoDuration isFreePreview order section');
 
@@ -150,6 +151,7 @@ export const submitCourseForReview = asyncHandler(async (req, res) => {
   if (course.instructor.toString() !== req.user._id.toString())
     throw new AppError('Not authorized', 403);
 
+  if(!course.isFree && !await Lesson.exists({course:course._id,isPublished:true}))throw new AppError('Publish at least one lesson before submitting a paid course',400);
   course.status = 'pending';
   await course.save();
   successResponse(res, { course }, 'Course submitted for review');
@@ -171,6 +173,7 @@ export const deleteCourse = asyncHandler(async (req, res) => {
     req.user.role !== 'admin')
     throw new AppError('Not authorized', 403);
 
+  if(await Enrollment.exists({course:course._id})||await Payment.exists({course:course._id}))throw new AppError('Courses with enrollments or purchase records cannot be deleted',409);
   await course.deleteOne();
   successResponse(res, null, 'Course deleted');
 });

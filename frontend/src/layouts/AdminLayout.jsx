@@ -1,5 +1,5 @@
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { Shield, Users, BookOpen, Tag, BarChart2, TrendingUp, LogOut, Sun, Moon } from 'lucide-react';
+import { Shield, Users, BookOpen, Tag, BarChart2, TrendingUp, LogOut, Sun, Moon, Receipt } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { useUIStore } from '@/store/uiStore';
 
@@ -17,6 +17,9 @@ export default function AdminLayout() {
     { icon: BookOpen, label: 'Pending Courses', to: '/admin/courses' },
     { icon: Users, label: 'Users', to: '/admin/users' },
     { icon: Tag, label: 'Categories', to: '/admin/categories' },
+    { icon: Shield, label: 'Audit log', to: '/admin/audit' },
+    { icon: Receipt, label: 'Payments', to: '/admin/payments' },
+    { icon: Shield, label: 'Moderation', to: '/admin/moderation' },
   ];
 
   const isActive = (to) => {
@@ -74,7 +77,8 @@ export default function AdminLayout() {
         </div>
       </div>
 
-      <main className="flex-1 overflow-auto">
+      <main className="flex-1 min-w-0 overflow-auto">
+        <nav className="lg:hidden flex flex-wrap gap-2 p-3 bg-white dark:bg-gray-900 border-b dark:border-gray-800" aria-label="Admin navigation">{navItems.map(n=><Link key={n.to} className="v3-secondary text-sm" to={n.to}>{n.label}</Link>)}<button className="v3-secondary text-sm" onClick={handleLogout}>Sign out</button></nav>
         <Outlet />
       </main>
     </div>

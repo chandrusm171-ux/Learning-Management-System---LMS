@@ -1,3 +1,4 @@
+import DashboardInsights from "@/pages/assessments/DashboardInsights";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState, useEffect } from 'react';
 import { useLocation, Link } from 'react-router-dom';
@@ -70,8 +71,8 @@ export default function AdminDashboard() {
     mutationFn: (id) => api.patch(`/admin/courses/${id}/approve`),
     onSuccess: () => {
       toast.success('Course approved!');
-      queryClient.invalidateQueries(['pending-courses']);
-      queryClient.invalidateQueries(['admin-stats']);
+      queryClient.invalidateQueries({queryKey:['pending-courses']});
+      queryClient.invalidateQueries({queryKey:['admin-stats']});
     },
   });
 
@@ -79,7 +80,7 @@ export default function AdminDashboard() {
     mutationFn: ({ id, reason }) => api.patch(`/admin/courses/${id}/reject`, { reason }),
     onSuccess: () => {
       toast.success('Course rejected');
-      queryClient.invalidateQueries(['pending-courses']);
+      queryClient.invalidateQueries({queryKey:['pending-courses']});
     },
   });
 
@@ -87,7 +88,7 @@ export default function AdminDashboard() {
     mutationFn: ({ id, ban }) => api.patch(`/admin/users/${id}/ban`, { ban }),
     onSuccess: (_, { ban }) => {
       toast.success(ban ? 'User banned' : 'User unbanned');
-      queryClient.invalidateQueries(['admin-users']);
+      queryClient.invalidateQueries({queryKey:['admin-users']});
     },
   });
 
@@ -95,7 +96,7 @@ export default function AdminDashboard() {
     mutationFn: ({ id, role }) => api.patch(`/admin/users/${id}/role`, { role }),
     onSuccess: () => {
       toast.success('Role updated');
-      queryClient.invalidateQueries(['admin-users']);
+      queryClient.invalidateQueries({queryKey:['admin-users']});
     },
   });
 
@@ -103,7 +104,7 @@ export default function AdminDashboard() {
     mutationFn: (data) => api.post('/admin/categories', data),
     onSuccess: () => {
       toast.success('Category created!');
-      queryClient.invalidateQueries(['admin-categories']);
+      queryClient.invalidateQueries({queryKey:['admin-categories']});
       setNewCategory({ name: '', slug: '', color: '#0f766e' });
     },
   });
@@ -112,15 +113,15 @@ export default function AdminDashboard() {
     mutationFn: (id) => api.delete(`/admin/categories/${id}`),
     onSuccess: () => {
       toast.success('Category deleted');
-      queryClient.invalidateQueries(['admin-categories']);
+      queryClient.invalidateQueries({queryKey:['admin-categories']});
     },
   });
 
   const statCards = [
-    { label: 'Total Users', value: stats?.totalUsers || 0, icon: Users, color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400', trend: '+12%' },
-    { label: 'Published Courses', value: stats?.totalCourses || 0, icon: BookOpen, color: 'bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400', trend: '+5%' },
-    { label: 'Total Enrollments', value: stats?.totalEnrollments || 0, icon: TrendingUp, color: 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400', trend: '+18%' },
-    { label: 'Total Revenue', value: `₹${(stats?.totalRevenue || 0).toLocaleString()}`, icon: DollarSign, color: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400', trend: '+8%' },
+    { label: 'Total Users', value: stats?.totalUsers || 0, icon: Users, color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' },
+    { label: 'Published Courses', value: stats?.totalCourses || 0, icon: BookOpen, color: 'bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400' },
+    { label: 'Total Enrollments', value: stats?.totalEnrollments || 0, icon: TrendingUp, color: 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400' },
+    { label: 'Total Revenue', value: `₹${(stats?.totalRevenue || 0).toLocaleString()}`, icon: DollarSign, color: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400' },
   ];
 
   const roleColors = {
@@ -157,11 +158,11 @@ export default function AdminDashboard() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 p-6 lg:p-8">
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="v3-banner flex-wrap mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Shield className="w-5 h-5 text-violet-600" />
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Admin Panel</h1>
+            <h1 className="text-2xl font-bold text-white">Admin Panel</h1>
           </div>
           <p className="text-gray-500 dark:text-gray-400 text-sm">Manage your LMS platform</p>
         </div>
@@ -190,6 +191,7 @@ export default function AdminDashboard() {
       {/* Overview */}
       {activeTab === 'overview' && (
         <div className="space-y-6">
+          <DashboardInsights role="admin"/>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {statCards.map(({ label, value, icon: Icon, color, trend }) => (
               <div key={label} className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5">
@@ -197,9 +199,7 @@ export default function AdminDashboard() {
                   <div className={`w-10 h-10 rounded-xl ${color} flex items-center justify-center`}>
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="flex items-center gap-0.5 text-xs font-medium text-green-600 dark:text-green-400">
-                    <ArrowUpRight className="w-3 h-3" />{trend}
-                  </span>
+                  
                 </div>
                 <p className="text-2xl font-bold text-gray-900 dark:text-white">{value}</p>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{label}</p>

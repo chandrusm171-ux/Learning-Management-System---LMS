@@ -1,3 +1,4 @@
+import Payment from '../models/Payment.model.js';
 import Enrollment from '../models/Enrollment.model.js';
 import Course from '../models/Course.model.js';
 import Lesson from '../models/Lesson.model.js';
@@ -16,6 +17,7 @@ export const enrollInCourse = asyncHandler(async (req, res) => {
   const exists = await Enrollment.findOne({ student: req.user._id, course: course._id });
   if (exists) throw new AppError('Already enrolled', 400);
 
+  if(await Payment.exists({student:req.user._id,course:course._id,status:'pending',purchaseKey:{$exists:true}}))throw new AppError('A purchase is pending; reconcile it before enrolling',409);
   const lessons = await Lesson.find({ course: course._id }).select('_id');
   if (!lessons.length) throw new AppError('Course has no lessons yet',400);
   const progress = lessons.map((l) => ({ lesson: l._id, completed: false }));

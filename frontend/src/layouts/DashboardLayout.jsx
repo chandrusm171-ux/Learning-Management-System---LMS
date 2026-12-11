@@ -3,7 +3,7 @@ import { useState } from 'react';
 import {
   LayoutDashboard, BookOpen, GraduationCap, Bell,
   Settings, LogOut, Menu, X, ChevronRight,
-  Users, BarChart2, BookMarked, Sun, Moon
+  Users, BarChart2, BookMarked, Sun, Moon, ClipboardList, MessagesSquare, Award, Sparkles, Receipt
 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { useUIStore } from '@/store/uiStore';
@@ -23,6 +23,11 @@ export default function DashboardLayout() {
 
   const studentNav = [
     { icon: LayoutDashboard, label: 'Dashboard', to: '/dashboard' },
+    { icon: ClipboardList, label: 'Assessments', to: '/assessments' },
+    { icon: MessagesSquare, label: 'Community', to: '/community' },
+    { icon: Sparkles, label: 'AI Study Studio', to: '/ai' },
+    { icon: Receipt, label: 'Purchases', to: '/purchases' },
+    { icon: Award, label: 'Achievements', to: '/achievements' },
     { icon: BookOpen, label: 'My Courses', to: '/my-courses' },
     { icon: GraduationCap, label: 'Browse Courses', to: '/courses' },
     { icon: GraduationCap, label: 'Certificates', to: '/certificates' },
@@ -32,8 +37,11 @@ export default function DashboardLayout() {
 
   const instructorNav = [
     { icon: LayoutDashboard, label: 'Dashboard', to: '/instructor/dashboard' },
+    { icon: ClipboardList, label: 'Assessments', to: '/instructor/assessments' },
+    { icon: MessagesSquare, label: 'Community', to: '/community' },
     { icon: BookMarked, label: 'My Courses', to: '/instructor/courses' },
     { icon: Users, label: 'Students', to: '/instructor/students' },
+    { icon: Receipt, label: 'Payments', to: '/instructor/payments' },
     { icon: BarChart2, label: 'Analytics', to: '/instructor/analytics' },
     { icon: Bell, label: 'Notifications', to: '/notifications' },
     { icon: Settings, label: 'Settings', to: '/settings' },

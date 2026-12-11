@@ -13,10 +13,12 @@ const submissionSchema = new mongoose.Schema({
   feedback: { type: String, default: '' },
   gradedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   gradedAt: { type: Date },
+  history: [{ type: mongoose.Schema.Types.Mixed }],
   submittedAt: { type: Date, default: Date.now },
   isLate: { type: Boolean, default: false },
-}, { timestamps: true });
+}, { timestamps: true, optimisticConcurrency: true });
 
 submissionSchema.index({ assignment: 1, student: 1 }, { unique: true });
 
+submissionSchema.index({ student: 1, course: 1, status: 1 });
 export default mongoose.model('Submission', submissionSchema);

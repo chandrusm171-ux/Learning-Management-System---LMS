@@ -7,7 +7,7 @@ const assignmentSchema = new mongoose.Schema({
   title: { type: String, required: true, trim: true },
   description: { type: String, required: true },
   instructions: { type: String, default: '' },
-  type: { type: String, enum: ['file', 'text', 'link', 'quiz'], default: 'text' },
+  type: { type: String, enum: ['file', 'text', 'link', 'quiz', 'code'], default: 'text' },
   totalPoints: { type: Number, default: 100 },
   passingPoints: { type: Number, default: 60 },
   rubric: [{
@@ -18,6 +18,7 @@ const assignmentSchema = new mongoose.Schema({
   dueDate: { type: Date },
   allowLateSubmission: { type: Boolean, default: true },
   isPublished: { type: Boolean, default: false },
+  allowResubmission: { type: Boolean, default: false },
   submissionCount: { type: Number, default: 0 },
 }, { timestamps: true });
 

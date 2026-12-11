@@ -1,3 +1,4 @@
+import { queryClient } from '@/lib/queryClient';
 import { useEffect, useRef } from 'react';
 import { io } from 'socket.io-client';
 import { useAuthStore } from '@/store/authStore';
@@ -6,7 +7,7 @@ import { useNotificationStore } from '@/store/notificationStore';
 let socketInstance = null;
 
 export const useSocket = () => {
-  const { isAuthenticated, user } = useAuthStore();
+  const { isAuthenticated, user, token } = useAuthStore();
   const { addNotification, setUnreadCount } = useNotificationStore();
   const initialized = useRef(false);
 
@@ -16,7 +17,7 @@ export const useSocket = () => {
     initialized.current = true;
 
     socketInstance = io(
-      import.meta.env.VITE_SOCKET_URL || import.meta.env.VITE_API_URL || 'http://localhost:5001',
+      import.meta.env.VITE_SOCKET_URL || import.meta.env.VITE_API_URL || window.location.origin,
       {
         auth: { token: useAuthStore.getState().token },
         withCredentials: true,
@@ -29,6 +30,8 @@ export const useSocket = () => {
 
     socketInstance.on('notification', (notification) => {
       addNotification(notification);
+      queryClient.invalidateQueries({queryKey:['notification-center']});
+      queryClient.invalidateQueries({queryKey:['notifications']});
       // Browser notification if permission granted
       if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
         new Notification(notification.title, {
@@ -45,7 +48,7 @@ export const useSocket = () => {
         initialized.current = false;
       }
     };
-  }, [isAuthenticated, user?._id]);
+  }, [isAuthenticated, user?._id, token]);
 
   return socketInstance;
 };

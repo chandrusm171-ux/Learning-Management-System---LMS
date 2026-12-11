@@ -1,6 +1,10 @@
-node_modules/
-dist/
+# Environment variables
 .env
 .env.*
 !.env.example
-*.log
+
+# Dependencies
+node_modules/
+
+# Build files
+dist/

@@ -10,7 +10,7 @@ const courseSchema = new mongoose.Schema({
   thumbnail: { type: String, default: '' },
   previewVideo: { type: String, default: '' },
   price: { type: Number, default: 0, min: 0 },
-  discountPrice: { type: Number, default: 0 },
+  discountPrice: { type: Number, default: 0, min: 0 },
   isFree: { type: Boolean, default: false },
   level: { type: String, enum: ['beginner', 'intermediate', 'advanced', 'all'], default: 'beginner' },
   language: { type: String, default: 'English' },

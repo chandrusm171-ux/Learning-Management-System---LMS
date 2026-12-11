@@ -1,3 +1,7 @@
+import {adminAudit} from '../middleware/adminAudit.js';
+import AuditEvent from '../models/AuditEvent.model.js';
+import {asyncHandler} from '../utils/asyncHandler.js';
+import {successResponse} from '../utils/apiResponse.js';
 import express from 'express';
 import {
   getDashboardStats, getAllUsers, updateUserRole, banUser,
@@ -15,7 +19,8 @@ const router = express.Router();
 router.get('/categories', getCategories);;
 
 // ADMIN ONLY below this line
-router.use(protect, restrictTo('admin'));
+router.use(protect, restrictTo('admin'), adminAudit);
+router.get('/audit',asyncHandler(async(req,res)=>{const page=Math.max(1,Math.min(10000,parseInt(req.query.page)||1));const [events,total]=await Promise.all([AuditEvent.find().sort({createdAt:-1,_id:-1}).skip((page-1)*25).limit(25).populate('actor','name').lean(),AuditEvent.countDocuments()]);successResponse(res,{events,total,page});}));
 
 router.get('/stats', getDashboardStats);
 router.get('/analytics', getRevenueAnalytics);

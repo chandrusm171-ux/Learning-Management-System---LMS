@@ -23,10 +23,12 @@ const userSchema = new mongoose.Schema({
   isActive: { type: Boolean, default: true },
   isBanned: { type: Boolean, default: false },
   wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Course' }],
+  tokenVersion: { type: Number, default: 0 },
   refreshToken: { type: String, select: false },
   passwordResetToken: { type: String, select: false },
   passwordResetExpires: { type: Date, select: false },
   lastLogin: { type: Date },
+  leaderboardOptIn: { type: Boolean, default: false },
   totalEarnings: { type: Number, default: 0 },
 }, { timestamps: true });
 

@@ -1,3 +1,4 @@
+import DashboardInsights from "@/pages/assessments/DashboardInsights";
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import {
@@ -22,7 +23,7 @@ export default function InstructorDashboard() {
   const recentEnrollments = analyticsData?.recentEnrollments || [];
 
   const stats = [
-    { label: 'Total Students', value: summary.totalStudents || 0, icon: Users, color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400', trend: '' },
+    { label: 'Course enrollments', value: summary.totalStudents || 0, icon: Users, color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400', trend: '' },
     { label: 'Total Revenue', value: `₹${(summary.totalRevenue || 0).toLocaleString()}`, icon: DollarSign, color: 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400', trend: '' },
     { label: 'Avg Rating', value: summary.avgRating || '0.0', icon: Star, color: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400', trend: '' },
     { label: 'Total Courses', value: summary.totalCourses || 0, icon: BookOpen, color: 'bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400', trend: '' },
@@ -40,9 +41,9 @@ export default function InstructorDashboard() {
     <div className="space-y-8 animate-fade-in">
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="v3-banner flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-2xl font-bold text-white">
             Instructor Dashboard
           </h1>
           <p className="text-gray-500 dark:text-gray-400 mt-1">Welcome back, {user?.name?.split(' ')[0]}!</p>
@@ -53,6 +54,7 @@ export default function InstructorDashboard() {
         </Link>
       </div>
 
+      <DashboardInsights role="instructor"/>
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map(({ label, value, icon: Icon, color, trend }) => (

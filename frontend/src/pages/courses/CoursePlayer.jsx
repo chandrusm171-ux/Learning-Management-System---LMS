@@ -217,6 +217,9 @@ export default function CoursePlayer() {
             <span className="hidden sm:block">Content</span>
           </button>
         </div>
+      {user?.role === "student" && <Link to={`/ai?course=${courseId}`} className="text-sm text-white underline px-2">AI tutor</Link>}
+      {user?.role === "student" && <Link to={`/community/${courseId}`} className="text-sm text-white underline px-2">Community</Link>}
+      {user?.role === "student" && <Link to={`/assessments/${courseId}`} className="text-sm text-white underline px-2">Assessments</Link>}
       </header>
 
       {/* Body */}

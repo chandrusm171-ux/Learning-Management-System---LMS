@@ -12,10 +12,12 @@ export const getLessons = asyncHandler(async (req, res) => {
 });
 
 export const getLessonById = asyncHandler(async (req, res) => {
-  const lesson = await Lesson.findById(req.params.id).populate('course', 'instructor status isApproved');
+  const lesson = await Lesson.findById(req.params.id).populate('course', 'instructor status isApproved isFree');
   if (!lesson) throw new AppError('Lesson not found', 404);
 
+  if(!lesson.course)throw new AppError('Course unavailable',404);
   const owner = req.user && (req.user.role === 'admin' || String(lesson.course.instructor) === String(req.user._id));
+  if (!owner && (!lesson.course.isFree&&!lesson.isPublished))throw new AppError('Lesson unavailable',404);
   if (!owner && (lesson.course.status !== 'published' || !lesson.course.isApproved)) throw new AppError('Lesson unavailable', 404);
   // Check access
   if (!lesson.isFreePreview) {
@@ -53,6 +55,10 @@ export const createLesson = asyncHandler(async (req, res) => {
 });
 
 export const updateLesson = asyncHandler(async (req, res) => {
+  const current=await Lesson.findById(req.params.id);
+  if(!current)throw new AppError('Lesson not found',404);
+  const candidate={...current.toObject(),...req.body};
+  if(candidate.isPublished && (typeof candidate.title!=='string'||!candidate.title.trim()||(candidate.type==='article'&&(typeof candidate.article!=='string'||!candidate.article.trim()))||(candidate.type==='video'&&(typeof candidate.videoUrl!=='string'||!/^https:\/\//.test(candidate.videoUrl)))))throw new AppError('Published lessons need a title and article content or HTTPS video URL',400);
   const lesson = await Lesson.findByIdAndUpdate(req.params.id, Object.fromEntries(Object.entries(req.body).filter(([key]) => ['title', 'description', 'order', 'isPublished', 'isFreePreview', 'type', 'videoUrl', 'videoPublicId', 'videoDuration', 'videoThumbnail', 'article', 'resources'].includes(key))), { new: true, runValidators: true });
   if (!lesson) throw new AppError('Lesson not found', 404);
   successResponse(res, { lesson }, 'Lesson updated');

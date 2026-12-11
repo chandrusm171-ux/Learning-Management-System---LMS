@@ -1,3 +1,5 @@
+import {RewardsCard} from "@/pages/community/Rewards";
+import DashboardInsights from "@/pages/assessments/DashboardInsights";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import {
@@ -66,7 +68,7 @@ export default function StudentDashboard() {
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Welcome */}
-      <div className="bg-gradient-to-r from-violet-600 to-blue-600 rounded-2xl p-6 text-white">
+      <div className="v3-banner flex-col !items-start">
         <h1 className="text-2xl font-bold mb-1">
           Welcome back, {user?.name?.split(" ")[0]}! 👋
         </h1>
@@ -79,6 +81,7 @@ export default function StudentDashboard() {
         </Link>
       </div>
 
+      {user?.role === "student" && <><DashboardInsights role="student"/><RewardsCard/></>}
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map(({ label, value, icon: Icon, color }) => (

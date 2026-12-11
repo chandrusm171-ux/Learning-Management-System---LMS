@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate, useParams, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -14,20 +14,22 @@ import {
   createCourseAPI, updateCourseAPI, submitCourseAPI,
   getSectionsAPI, createSectionAPI, updateSectionAPI, deleteSectionAPI,
   createLessonAPI, updateLessonAPI, deleteLessonAPI,
-  getCategoriesAPI,
+  getCategoriesAPI, getCourseByIdAPI,
 } from '@/api/course.api';
 import ImageUploader from '@/components/video/ImageUploader';
 import VideoUploader from '@/components/video/VideoUploader';
 
 const courseSchema = z.object({
   title: z.string().min(10, 'Title must be at least 10 characters'),
-  subtitle: z.string().min(10, 'Subtitle must be at least 10 characters'),
+  subtitle: z.string().max(300).refine(v=>!v||v.length>=10,'Subtitle must be at least 10 characters if provided'),
   description: z.string().min(50, 'Description must be at least 50 characters'),
   category: z.string().min(1, 'Please select a category'),
   level: z.enum(['beginner', 'intermediate', 'advanced', 'all']),
   language: z.string().min(1, 'Please select a language'),
   price: z.string(),
   isFree: z.boolean(),
+  objectives: z.string().optional(),
+  requirements: z.string().optional(),
 });
 
 const STEPS = [
@@ -41,9 +43,10 @@ const LANGUAGES = ['English', 'Hindi', 'Tamil', 'Telugu', 'Malayalam', 'Kannada'
 
 export default function CourseBuilder() {
   const navigate = useNavigate();
+  const {id: editId}=useParams();
   const queryClient = useQueryClient();
   const [step, setStep] = useState(1);
-  const [courseId, setCourseId] = useState(null);
+  const [courseId, setCourseId] = useState(editId || null);
   const [thumbnail, setThumbnail] = useState('');
   const [sections, setSections] = useState([]);
   const [openSections, setOpenSections] = useState([]);
@@ -57,7 +60,7 @@ export default function CourseBuilder() {
     select: (res) => res.data.data?.categories || [],
   });
 
-  const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
+  const { register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm({
     resolver: zodResolver(courseSchema),
     defaultValues: {
       level: 'beginner',
@@ -67,6 +70,8 @@ export default function CourseBuilder() {
     },
   });
 
+  const existing=useQuery({queryKey:['course-edit',editId],queryFn:()=>getCourseByIdAPI(editId),enabled:!!editId,select:res=>res.data.data.course});
+  useEffect(()=>{if(!existing.data)return;const c=existing.data;reset({title:c.title,subtitle:c.subtitle||'',description:c.description,category:c.category?._id||c.category,level:c.level,language:c.language,price:String(c.price||0),isFree:c.isFree,objectives:(c.objectives||[]).join('\n'),requirements:(c.requirements||[]).join('\n')});setThumbnail(c.thumbnail||'');setCourseId(c._id);},[existing.data,reset]);
   const isFree = watch('isFree');
 
   const createCourseMutation = useMutation({
@@ -82,8 +87,7 @@ export default function CourseBuilder() {
     mutationFn: ({ id, data }) => updateCourseAPI(id, data),
     onSuccess: () => {
       toast.success('Course updated!');
-      setStep(3);
-      loadSections();
+      setStep(2);
     },
   });
 
@@ -195,6 +199,7 @@ export default function CourseBuilder() {
       })));
     } catch {
       toast.error('Failed to update lesson');
+      throw new Error('Lesson save failed');
     }
   };
 
@@ -224,13 +229,16 @@ export default function CourseBuilder() {
       err ? 'border-red-400' : 'border-gray-200 dark:border-gray-700'
     }`;
 
+  if(editId && existing.isPending)return <div className="panel">Loading course…</div>;
+  if(editId && existing.isError)return <div className="panel" role="alert">Unable to load this course. <button className="v3-link" onClick={()=>existing.refetch()}>Retry</button></div>;
   return (
     <div className="max-w-4xl mx-auto space-y-8">
 
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Create New Course</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{editId?"Edit Course":"Create New Course"}</h1>
         <p className="text-gray-500 dark:text-gray-400 mt-1">Fill in the details to publish your course</p>
+        {courseId&&<div className="flex flex-wrap gap-4 mt-3"><Link className="v3-link" to={`/instructor/assessments/${courseId}`}>Manage quizzes and assignments</Link><Link className="v3-link" to={`/community/${courseId}`}>Community and announcements</Link></div>}
       </div>
 
       {/* Step indicator */}
@@ -647,6 +655,7 @@ function LessonEditor({ lesson, onSave, onCancel }) {
   const [title, setTitle] = useState(lesson.title);
   const [type, setType] = useState(lesson.type || 'video');
   const [isFreePreview, setIsFreePreview] = useState(lesson.isFreePreview || false);
+  const [isPublished, setIsPublished] = useState(Boolean(lesson.isPublished));
   const [article, setArticle] = useState(lesson.article || '');
   const [videoUrl, setVideoUrl] = useState(lesson.videoUrl || '');
   const [videoDuration, setVideoDuration] = useState(lesson.videoDuration || 0);
@@ -654,7 +663,7 @@ function LessonEditor({ lesson, onSave, onCancel }) {
 
   const handleSave = async () => {
     setSaving(true);
-    await onSave({ title, type, isFreePreview, videoUrl, videoDuration, article });
+    try { await onSave({ title, type, isFreePreview, isPublished, videoUrl, videoDuration, article }); } catch { /* API errors are displayed by interceptor */ }
     setSaving(false);
   };
 
@@ -688,6 +697,7 @@ function LessonEditor({ lesson, onSave, onCancel }) {
         <span className="text-xs font-medium text-gray-700 dark:text-gray-300">Free preview (visible without enrollment)</span>
       </label>
 
+      <label className="flex gap-2 items-center text-sm"><input type="checkbox" checked={isPublished} onChange={e=>setIsPublished(e.target.checked)}/> Publish this lesson (required for paid enrollment and AI course context)</label>
       {type === 'article' && <label className="block text-sm">Article content<textarea className="block w-full rounded-lg border p-3 dark:bg-gray-800" rows={8} value={article} onChange={e=>setArticle(e.target.value)}/></label>}
       {type === 'video' && (
         <div>

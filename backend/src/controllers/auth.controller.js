@@ -1,3 +1,4 @@
+import {getIO} from '../sockets/index.js';
 import User from '../models/User.model.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { AppError } from '../middleware/errorHandler.js';
@@ -15,7 +16,7 @@ export const register = asyncHandler(async (req, res) => {
   const userRole = allowedRoles.includes(role) ? role : 'student';
 
   const user = await User.create({ name, email, password, role: userRole });
-  const token = generateAccessToken(user._id);
+  const token = generateAccessToken(user._id,user.tokenVersion||0);
 
   successResponse(res, { user: user.toPublicJSON(), token }, 'Registered successfully', 201);
 });
@@ -35,7 +36,7 @@ export const login = asyncHandler(async (req, res) => {
   user.lastLogin = new Date();
   await user.save({ validateBeforeSave: false });
 
-  const token = generateAccessToken(user._id);
+  const token = generateAccessToken(user._id,user.tokenVersion||0);
 
   successResponse(res, { user: user.toPublicJSON(), token }, 'Login successful');
 });
@@ -65,8 +66,10 @@ export const changePassword = asyncHandler(async (req, res) => {
   if (!isMatch) throw new AppError('Current password incorrect', 400);
 
   user.password = newPassword;
+  user.tokenVersion = (user.tokenVersion||0)+1;
   await user.save();
+  try { getIO().in(`user-${user._id}`).disconnectSockets(true); } catch { /* no socket server in tests */ }
 
-  const token = generateAccessToken(user._id);
+  const token = generateAccessToken(user._id,user.tokenVersion||0);
   successResponse(res, { token }, 'Password changed');
 });

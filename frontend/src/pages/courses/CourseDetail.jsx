@@ -1,3 +1,4 @@
+import Checkout from '@/pages/payments/Checkout';
 import { useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -62,7 +63,7 @@ function EnrollCard({
               <span className="text-3xl font-extrabold text-gray-900 dark:text-white">
                 ₹{course.price}
               </span>
-              {course.discountPrice > 0 && (
+              {course.discountPrice > course.price && (
                 <span className="text-sm text-gray-400 line-through">
                   ₹{course.discountPrice}
                 </span>
@@ -78,7 +79,7 @@ function EnrollCard({
           >
             Continue Learning <ArrowRight className="w-4 h-4" />
           </Link>
-        ) : (
+        ) : !course.isFree ? <Checkout course={course} /> : (
           <button
             onClick={onEnroll}
             disabled={isLoading||!course.isFree}
