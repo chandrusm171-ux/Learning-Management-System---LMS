@@ -46,13 +46,17 @@ function validateEnvironment() {
     throw new Error('PORT must be a valid TCP port.');
   }
 
-  if (
-    process.env.NODE_ENV === 'production' &&
-    !/^https:\/\//i.test(process.env.CLIENT_URL || '')
-  ) {
-    throw new Error(
-      'Configure a valid HTTPS CLIENT_URL in production.'
-    );
+  if (process.env.CLIENT_URL) {
+    const clientUrl = process.env.CLIENT_URL.trim();
+
+    if (
+      process.env.NODE_ENV === 'production' &&
+      !clientUrl.startsWith('https://')
+    ) {
+      throw new Error(
+        'CLIENT_URL must use HTTPS in production.'
+      );
+    }
   }
 }
 
