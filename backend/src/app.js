@@ -77,7 +77,13 @@ app.use(compression());
 app.use(morgan('dev'));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
-
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'LMS V6.2 API is running',
+    status: 'online'
+  });
+});
 app.get('/api/ready', (req,res)=>res.status(mongoose.connection.readyState===1?200:503).json({status:mongoose.connection.readyState===1?'ready':'unavailable'}));
 app.use('/api/v1/ai', aiRoutes);
 app.use('/api/v1/payments', paymentRoutes);
